@@ -1,0 +1,3105 @@
+<!DOCTYPE html>
+<!--
+  Project: VYRDIX - Global AI Sustainability & Upcycling Network
+  Author: Abdelrahman Mohamed Fathy
+-->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VYRDIX — Global AI Sustainability &amp; Upcycling Network</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+  <style>
+    :root {
+      --bg-page: #f3f8f5;
+      --bg-card: #ffffff;
+      --bg-soft: #eaf4ee;
+      --bg-input: #f8fbf9;
+      --text-main: #0f2419;
+      --text-muted: #4e695b;
+      --border-color: #d3e5db;
+      --accent: #0d9466;
+      --accent-hover: #097550;
+      --accent-soft: #dcf5ec;
+      --amber-bg: #fef6e4;
+      --amber-border: #f3d58d;
+      --amber-text: #7a4b00;
+      --danger-text: #b91c1c;
+      --danger-bg: #fee2e2;
+      --shadow: 0 8px 24px rgba(15, 36, 25, 0.06);
+      --overlay: rgba(8, 20, 14, 0.58);
+    }
+
+    body.dark-mode {
+      --bg-page: #0b1410;
+      --bg-card: #122019;
+      --bg-soft: #182b22;
+      --bg-input: #0e1914;
+      --text-main: #e7f3ec;
+      --text-muted: #98b5a6;
+      --border-color: #243e31;
+      --accent: #18b881;
+      --accent-hover: #119668;
+      --accent-soft: #16372b;
+      --amber-bg: #2b220d;
+      --amber-border: #5c4819;
+      --amber-text: #fbd376;
+      --danger-text: #fca5a5;
+      --danger-bg: #3b1518;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+      --overlay: rgba(2, 6, 4, 0.76);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: transform 0.14s ease, background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), #0284c7);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.2rem;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.18rem;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .select-lang {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-color);
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .icon-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    .points-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent-soft);
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .account-box {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+    }
+
+    .account-status {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .verified-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-inline-start: 4px;
+    }
+
+    .error-hint {
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+      display: grid;
+      grid-template-columns: 285px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .profile-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .avatar-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border-color);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .profile-name {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .profile-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .profile-bio {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: var(--bg-soft);
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-lbl {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .nav-tab {
+      padding: 9px 15px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .nav-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .feed-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .cat-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cat-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+    }
+
+    .cat-pill.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 190px;
+      max-width: 280px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    .post-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .post-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .post-author-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mini-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .badge-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .post-text {
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+      white-space: pre-line;
+    }
+
+    .post-img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .post-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .action-btn {
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--bg-soft);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .action-btn.liked {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    .comments-box {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .comment-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+    }
+
+    .comment-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .comment-input {
+      flex: 1;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.82rem;
+      outline: none;
+    }
+
+    .scanner-dropzone {
+      border: 2px dashed var(--accent);
+      background: var(--bg-soft);
+      border-radius: 18px;
+      padding: 24px 16px;
+      text-align: center;
+      margin: 14px 0;
+    }
+
+    .scanner-btns {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .preview-img {
+      width: 100%;
+      max-height: 290px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+      margin-bottom: 12px;
+    }
+
+    .analysis-block {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+    }
+
+    .analysis-heading {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+
+    .analysis-body {
+      font-size: 0.86rem;
+      color: var(--text-main);
+      white-space: pre-line;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .field-control {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      outline: none;
+    }
+
+    textarea.field-control {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .choice-btn {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-color);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .choice-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .topics-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .topic-chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-color);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .topic-chip.selected {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: var(--overlay);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 500px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      background: var(--text-main);
+      color: var(--bg-card);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+
+    .video-box {
+      width: 100%;
+      max-height: 260px;
+      border-radius: 14px;
+      background: #000000;
+      margin-bottom: 10px;
+    }
+
+    .history-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .auth-box-inline {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 8px;
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">V</div>
+        <div>
+          <div class="brand-title" data-i18n="app_name">VYRDIX</div>
+          <div class="brand-sub" data-i18n="app_tagline">Global AI Sustainability &amp; Upcycling Network</div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <select id="lang-select" class="select-lang" aria-label="Language Selector">
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="es">Español</option>
+          <option value="de">Deutsch</option>
+        </select>
+
+        <button type="button" id="notif-settings-btn" class="icon-btn" title="Notifications">🔔</button>
+        <button type="button" id="theme-toggle-btn" class="icon-btn" title="Theme Toggle">🌙</button>
+        <button type="button" id="tutorial-btn" class="icon-btn" title="Tutorial">?</button>
+
+        <div class="points-pill">
+          <span>🌿</span>
+          <span id="header-points">0</span>
+          <span data-i18n="pts_label">pts</span>
+        </div>
+
+        <button type="button" id="open-post-modal-btn" class="btn-primary">
+          <span>+</span>
+          <span data-i18n="new_advice_btn">Post Advice</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <aside class="card">
+      <div class="profile-head">
+        <div id="profile-avatar" class="avatar-circle">VY</div>
+        <div>
+          <div id="profile-display-name" class="profile-name">VYRDIX Explorer</div>
+          <div id="profile-handle-country" class="profile-meta">@vyrdix · 🌍 Global</div>
+        </div>
+      </div>
+
+      <p id="profile-bio-text" class="profile-bio">
+        Sharing practical reuse ideas, zero-waste habits, and everyday circular living worldwide.
+      </p>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div id="stat-posts-count" class="stat-val">0</div>
+          <div class="stat-lbl" data-i18n="stat_posts">Posts</div>
+        </div>
+        <div class="stat-box">
+          <div id="stat-scans-count" class="stat-val">0</div>
+          <div class="stat-lbl" data-i18n="stat_scans">Scans</div>
+        </div>
+      </div>
+
+      <button type="button" id="edit-profile-btn" class="btn-secondary" style="width: 100%; justify-content: center;">
+        <span data-i18n="edit_profile_btn">Edit Profile</span>
+      </button>
+
+      <div class="account-box">
+        <div id="account-status-text" class="account-status" data-i18n="account_guest_prompt">
+          Create an account or sign in to sync across devices and comment.
+        </div>
+
+        <div style="display:flex;gap:6px;margin-top:8px;">
+          <button type="button" id="open-auth-modal-btn" class="btn-primary" style="flex:1;justify-content:center;" data-i18n="account_auth_btn">
+            Account / Sign In
+          </button>
+          <button type="button" id="account-logout-btn" class="btn-secondary hidden" data-i18n="logout_btn">
+            Logout
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <div class="nav-tabs">
+        <button type="button" class="nav-tab active" data-tab="feed" data-i18n="tab_feed">Community Feed</button>
+        <button type="button" class="nav-tab" data-tab="scanner" data-i18n="tab_scanner">Smart Scanner</button>
+        <button type="button" class="nav-tab" data-tab="history" data-i18n="tab_history">History</button>
+      </div>
+
+      <section id="tab-feed">
+        <div class="feed-toolbar">
+          <div id="category-pills" class="cat-list"></div>
+          <input type="search" id="feed-search" class="search-input" placeholder="Search tips..." />
+        </div>
+        <div id="posts-container" class="post-list"></div>
+      </section>
+
+      <section id="tab-scanner" class="hidden">
+        <div class="card">
+          <h2 style="font-size: 1.15rem; font-weight: 800;" data-i18n="scanner_title">
+            Smart Vision Scanner
+          </h2>
+          <p style="font-size: 0.86rem; color: var(--text-muted); margin-top: 4px;" data-i18n="scanner_desc">
+            Take a photo or upload an image to detect what is in the picture, how to recycle it, and how to reuse it.
+          </p>
+
+          <div id="scanner-dropzone" class="scanner-dropzone">
+            <div style="font-size: 2rem;">📷</div>
+            <div style="font-weight: 700; margin-top: 6px;" data-i18n="scanner_drop_prompt">
+              Open your camera or choose an image file
+            </div>
+
+            <div class="scanner-btns">
+              <button type="button" id="open-camera-btn" class="btn-primary" data-i18n="open_camera_btn">
+                Open Camera
+              </button>
+              <label for="scanner-file-input" class="btn-secondary" data-i18n="upload_photo_btn">
+                Upload Image
+              </label>
+              <input type="file" id="scanner-file-input" accept="image/*" class="hidden" />
+            </div>
+          </div>
+
+          <div id="camera-panel" class="hidden" style="margin-bottom: 14px;">
+            <video id="camera-video" class="video-box" autoplay playsinline></video>
+            <canvas id="camera-canvas" class="hidden"></canvas>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" id="capture-photo-btn" class="btn-primary" data-i18n="capture_btn">Capture Photo</button>
+              <button type="button" id="stop-camera-btn" class="btn-secondary" data-i18n="stop_camera_btn">Close Camera</button>
+            </div>
+          </div>
+
+          <div id="scanner-output" class="hidden">
+            <img id="scanner-preview-img" class="preview-img" alt="Scanned item" />
+            <div id="scanner-analyzing" style="font-weight: 700; color: var(--accent); margin-bottom: 10px;" data-i18n="analyzing_text">
+              Analyzing image...
+            </div>
+
+            <div id="scanner-result" class="hidden">
+              <div id="scanner-low-conf-hint" class="error-hint hidden" style="margin-bottom:10px;" data-i18n="low_confidence_hint">
+                Image clarity is low. Try closer framing in good lighting for higher accuracy.
+              </div>
+
+              <div class="analysis-block">
+                <div class="analysis-heading" data-i18n="detected_heading">What is in the image</div>
+                <div id="result-detected" class="analysis-body"></div>
+              </div>
+
+              <div class="analysis-block">
+                <div class="analysis-heading" data-i18n="reuse_heading">How to Reuse It</div>
+                <div id="result-reuse" class="analysis-body"></div>
+              </div>
+
+              <div class="analysis-block">
+                <div class="analysis-heading" data-i18n="recycle_heading">How to Recycle It</div>
+                <div id="result-recycle" class="analysis-body"></div>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
+                <button type="button" id="share-scan-btn" class="btn-primary" data-i18n="share_to_feed_btn">
+                  Share to Community (+15 pts)
+                </button>
+                <button type="button" id="reset-scanner-btn" class="btn-secondary" data-i18n="scan_another_btn">
+                  Scan Another Image
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-history" class="hidden">
+        <div class="card">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px;">
+            <h2 style="font-size: 1.1rem; font-weight: 800;" data-i18n="history_title">Activity &amp; Scan History</h2>
+            <div style="display: flex; gap: 8px;">
+              <button type="button" class="cat-pill active history-subtab" data-subtab="scans" data-i18n="subtab_scans">Scan History</button>
+              <button type="button" class="cat-pill history-subtab" data-subtab="posts" data-i18n="subtab_posts">My Advice Posts</button>
+            </div>
+          </div>
+          <div id="history-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: Account Sign In / Register -->
+  <div id="auth-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title" data-i18n="account_auth_btn">Account / Sign In</h3>
+        <button type="button" class="icon-btn" id="close-auth-modal-btn">✕</button>
+      </div>
+
+      <div class="choice-row">
+        <button type="button" id="auth-mode-register-btn" class="choice-btn active" data-i18n="register_tab_btn">Create Account</button>
+        <button type="button" id="auth-mode-login-btn" class="choice-btn" data-i18n="login_tab_btn">Sign In</button>
+      </div>
+
+      <form id="account-auth-form" novalidate>
+        <div class="field-group" id="auth-displayname-group">
+          <label class="field-label" for="auth-displayname-input" data-i18n="profile_name_label">Display Name</label>
+          <input type="text" id="auth-displayname-input" class="field-control" maxlength="40" autocomplete="name" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="auth-username-input" data-i18n="username_label">Username (letters &amp; numbers)</label>
+          <input type="text" id="auth-username-input" class="field-control" placeholder="abdalrhman_01" required maxlength="24" autocomplete="username" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="auth-password-input" data-i18n="password_label">Password (min 4 chars)</label>
+          <input type="password" id="auth-password-input" class="field-control" required maxlength="40" autocomplete="current-password" />
+        </div>
+
+        <div id="auth-error-box" class="error-hint hidden"></div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="cancel-auth-modal-btn" data-i18n="cancel_btn">Cancel</button>
+          <button type="submit" id="auth-submit-btn" class="btn-primary" data-i18n="register_tab_btn">Create Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Post New Advice -->
+  <div id="post-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title" data-i18n="post_modal_title">Post a New Eco Advice</h3>
+        <button type="button" class="icon-btn" id="close-post-modal-btn">✕</button>
+      </div>
+      <form id="new-post-form">
+        <div class="field-group">
+          <label class="field-label" for="post-category-select" data-i18n="category_label">Category</label>
+          <select id="post-category-select" class="field-control"></select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="post-content-input" data-i18n="advice_content_label">Your Tip or Reuse Idea</label>
+          <textarea id="post-content-input" class="field-control" required></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="post-image-input" data-i18n="optional_photo_label">Optional Photo</label>
+          <input type="file" id="post-image-input" accept="image/*" class="field-control" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="cancel-post-modal-btn" data-i18n="cancel_btn">Cancel</button>
+          <button type="submit" class="btn-primary" data-i18n="publish_btn">Publish (+10 pts)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Profile -->
+  <div id="profile-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title" data-i18n="edit_profile_btn">Edit Profile</h3>
+        <button type="button" class="icon-btn" id="close-profile-modal-btn">✕</button>
+      </div>
+      <form id="profile-form">
+        <div class="field-group">
+          <label class="field-label" for="input-profile-name" data-i18n="profile_name_label">Display Name</label>
+          <input type="text" id="input-profile-name" class="field-control" required maxlength="40" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="input-profile-handle" data-i18n="profile_handle_label">Username (@handle)</label>
+          <input type="text" id="input-profile-handle" class="field-control" required maxlength="25" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="input-profile-country" data-i18n="profile_country_label">Country / Region</label>
+          <input type="text" id="input-profile-country" class="field-control" required maxlength="30" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="input-profile-bio" data-i18n="profile_bio_label">Bio</label>
+          <textarea id="input-profile-bio" class="field-control" maxlength="160"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="cancel-profile-modal-btn" data-i18n="cancel_btn">Cancel</button>
+          <button type="submit" class="btn-primary" data-i18n="save_btn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Interactive Onboarding Tutorial -->
+  <div id="tutorial-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title" id="tutorial-modal-title" data-i18n="tutorial_title">Quick Guide to VYRDIX</h3>
+      </div>
+      <div id="tutorial-step-content" style="margin-bottom: 12px;"></div>
+
+      <!-- Step 1: Account inside Tutorial -->
+      <div id="tutorial-account-box" class="auth-box-inline hidden">
+        <div class="choice-row">
+          <button type="button" id="tut-mode-register" class="choice-btn active" data-i18n="register_tab_btn">Create Account</button>
+          <button type="button" id="tut-mode-login" class="choice-btn" data-i18n="login_tab_btn">Sign In</button>
+        </div>
+        <div class="field-group" id="tut-name-group">
+          <label class="field-label" for="tut-displayname" data-i18n="profile_name_label">Display Name</label>
+          <input type="text" id="tut-displayname" class="field-control" maxlength="40" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="tut-username" data-i18n="username_label">Username</label>
+          <input type="text" id="tut-username" class="field-control" placeholder="user_name" maxlength="24" />
+        </div>
+        <div class="field-group" style="margin-bottom: 8px;">
+          <label class="field-label" for="tut-password" data-i18n="password_label">Password</label>
+          <input type="password" id="tut-password" class="field-control" maxlength="40" />
+        </div>
+        <div id="tut-auth-msg" class="error-hint hidden" style="margin-bottom:8px;"></div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="tut-auth-save-btn" class="btn-primary" style="flex:1;justify-content:center;" data-i18n="save_account_btn">
+            Save Account &amp; Continue
+          </button>
+        </div>
+      </div>
+
+      <!-- Last Step Notifications -->
+      <div id="tutorial-notif-box" class="field-group hidden">
+        <div class="field-label" data-i18n="notif_question_label">Do you want notifications?</div>
+        <div class="choice-row">
+          <button type="button" id="notif-choice-yes" class="choice-btn" data-i18n="notif_yes_btn">Yes, notify me</button>
+          <button type="button" id="notif-choice-no" class="choice-btn" data-i18n="notif_no_btn">No notifications</button>
+        </div>
+
+        <div id="notif-topics-panel" class="hidden">
+          <div class="field-label" data-i18n="notif_topics_label">Which categories and updates?</div>
+          <div id="notif-topic-chips" class="topics-grid"></div>
+        </div>
+      </div>
+
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px;">
+        <span id="tutorial-step-indicator" style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700;"></span>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" id="tutorial-prev-btn" class="btn-secondary" data-i18n="prev_btn">Back</button>
+          <button type="button" id="tutorial-next-btn" class="btn-primary" data-i18n="next_btn">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-box" class="toast hidden"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'vyrdix_session_v1';
+      const SHARED_POSTS_KEY = 'vyrdix_shared_posts_v1';
+      const CHANNEL_NAME = 'vyrdix_live_sync_v1';
+      const CLOUD_BIN_URL = 'https://api.npoint.io/301cc0367ebb4d7dda9a';
+
+      const LANG_CONFIG = {
+        ar: { dir: 'rtl', label: 'العربية', name: 'Arabic' },
+        en: { dir: 'ltr', label: 'English', name: 'English' },
+        fr: { dir: 'ltr', label: 'Français', name: 'French' },
+        es: { dir: 'ltr', label: 'Español', name: 'Spanish' },
+        de: { dir: 'ltr', label: 'Deutsch', name: 'German' }
+      };
+
+      const CATEGORIES = ['all', 'recycling', 'zero_waste', 'gardening', 'energy'];
+      const NOTIF_TOPICS = ['recycling', 'zero_waste', 'gardening', 'energy', 'comments'];
+
+      const I18N = {
+        ar: {
+          app_name: 'VYRDIX',
+          app_tagline: 'منصة عالمية ذكية للاستدامة وإعادة التدوير',
+          pts_label: 'نقطة',
+          new_advice_btn: 'انشر نصيحة',
+          stat_posts: 'المنشورات',
+          stat_scans: 'الفحوصات',
+          edit_profile_btn: 'تعديل الملف الشخصي',
+          account_guest_prompt: 'أنشئ حساباً أو سجّل دخولك لمزامنة نقاطك على أي جهاز.',
+          account_auth_btn: 'الحساب / تسجيل الدخول',
+          register_tab_btn: 'إنشاء حساب',
+          login_tab_btn: 'تسجيل دخول',
+          save_account_btn: 'حفظ الحساب والمتابعة',
+          must_choose_account_msg: 'اكتب بيانات حسابك واضغط "حفظ الحساب والمتابعة" لإتمام الدخول.',
+          logout_btn: 'خروج',
+          username_label: 'اسم المستخدم (حروف إنجليزية وأرقام)',
+          password_label: 'كلمة المرور (4 أحرف على الأقل)',
+          verified_member_label: 'حساب محفوظ',
+          invalid_username_msg: 'اسم المستخدم يجب أن يكون من 3 إلى 24 حرفاً (حروف إنجليزية أو أرقام أو _ بدون مسافات).',
+          invalid_password_msg: 'كلمة المرور يجب أن تكون 4 أحرف أو أرقام على الأقل بدون مسافات.',
+          invalid_name_msg: 'اكتب اسماً صحيحاً من حرفين على الأقل.',
+          username_taken_msg: 'اسم المستخدم مستخدم بالفعل، اختر اسماً آخر أو سجّل دخولك به.',
+          login_failed_msg: 'اسم المستخدم أو كلمة المرور غير صحيحة.',
+          account_ready_toast: 'تم حفظ حسابك ومزامنته تلقائياً!',
+          comment_need_account: 'أنشئ حساباً أو سجّل دخولك أولاً لتتمكن من التعليق.',
+          delete_btn: 'حذف',
+          tab_feed: 'المجتمع البيئي',
+          tab_scanner: 'الماسح الذكي',
+          tab_history: 'السجل',
+          cat_all: 'الكل',
+          cat_recycling: 'إعادة تدوير',
+          cat_zero_waste: 'تقليل النفايات',
+          cat_gardening: 'زراعة منزلية',
+          cat_energy: 'طاقة نظيفة',
+          topic_comments: 'التعليقات على المنشورات',
+          search_placeholder: 'ابحث في المنشورات...',
+          scanner_title: 'الماسح الذكي للصور',
+          scanner_desc: 'صوّر بالكاميرا أو ارفع صورة ليحدد العنصر ويقترح إعادة استخدام وتدوير مناسبة لنوعه.',
+          scanner_drop_prompt: 'افتح الكاميرا أو ارفع صورة من جهازك',
+          open_camera_btn: 'فتح الكاميرا',
+          upload_photo_btn: 'رفع صورة',
+          capture_btn: 'التقاط الصورة',
+          stop_camera_btn: 'إغلاق الكاميرا',
+          analyzing_text: 'جاري تحليل الصورة...',
+          low_confidence_hint: 'وضوح الصورة منخفض نسبياً؛ قرّب العنصر في إضاءة جيدة للحصول على دقة أعلى.',
+          detected_heading: 'ما الذي يظهر في الصورة؟',
+          reuse_heading: 'كيف نعيد استخدامه؟',
+          recycle_heading: 'كيف نعيد تدويره؟',
+          share_to_feed_btn: 'مشاركة التحليل في المجتمع (+15 نقطة)',
+          scan_another_btn: 'فحص صورة أخرى',
+          history_title: 'سجل النشاط والفحوصات',
+          subtab_scans: 'سجل الفحوصات',
+          subtab_posts: 'منشوراتي',
+          post_modal_title: 'نشر نصيحة بيئية جديدة',
+          category_label: 'التصنيف',
+          advice_content_label: 'محتوى النصيحة',
+          advice_placeholder: 'اكتب نصيحة أو فكرة حقيقية...',
+          optional_photo_label: 'صورة اختيارية',
+          cancel_btn: 'إلغاء',
+          publish_btn: 'نشر (+10 نقاط)',
+          profile_name_label: 'الاسم الظاهر',
+          profile_handle_label: 'اسم المستخدم (@handle)',
+          profile_country_label: 'الدولة / المنطقة',
+          profile_bio_label: 'نبذة تعريفية',
+          save_btn: 'حفظ',
+          tutorial_title: 'جولة سريعة في VYRDIX',
+          notif_settings_title: 'إعدادات الإشعارات',
+          notif_question_label: 'هل تريد إشعارات؟',
+          notif_yes_btn: 'نعم، أرسل إشعارات',
+          notif_no_btn: 'لا أريد إشعارات',
+          notif_topics_label: 'اختر التصنيفات والتعليقات التي تريد إشعاراتها:',
+          prev_btn: 'السابق',
+          next_btn: 'التالي',
+          done_btn: 'حفظ وابدأ الآن',
+          like_label: 'إعجاب',
+          comment_placeholder: 'أضف تعليقاً باسم حسابك...',
+          send_btn: 'إرسال',
+          no_posts_msg: 'لا توجد منشورات بعد. اضغط على "انشر نصيحة" لبدء أول منشور باسمك.',
+          no_history_msg: 'لا توجد عناصر في هذا القسم حتى الآن.',
+          notif_new_post: 'منشور جديد في تصنيف',
+          notif_new_comment: 'تعليق جديد على المنشور',
+          toast_post_added: 'تم نشر المنشور وحفظ نقاطك (+10 نقاط)!',
+          toast_scan_shared: 'تمت مشاركة التحليل وحفظ نقاطك (+15 نقطة)!',
+          toast_profile_saved: 'تم تحديث وحفظ بيانات حسابك.',
+          toast_notif_saved: 'تم حفظ إعدادات الإشعارات.',
+          toast_camera_error: 'تعذر الوصول للكاميرا.'
+        },
+        en: {
+          app_name: 'VYRDIX',
+          app_tagline: 'Global AI Sustainability & Upcycling Network',
+          pts_label: 'pts',
+          new_advice_btn: 'Post Advice',
+          stat_posts: 'Posts',
+          stat_scans: 'Scans',
+          edit_profile_btn: 'Edit Profile',
+          account_guest_prompt: 'Create an account or sign in to sync your points across devices.',
+          account_auth_btn: 'Account / Sign In',
+          register_tab_btn: 'Create Account',
+          login_tab_btn: 'Sign In',
+          save_account_btn: 'Save Account & Continue',
+          must_choose_account_msg: 'Enter your account details and click "Save Account & Continue".',
+          logout_btn: 'Logout',
+          username_label: 'Username (letters & numbers)',
+          password_label: 'Password (min 4 chars)',
+          verified_member_label: 'Saved Account',
+          invalid_username_msg: 'Username must be 3–24 characters (English letters, digits, or _ without spaces).',
+          invalid_password_msg: 'Password must be at least 4 characters with no spaces.',
+          invalid_name_msg: 'Enter a valid display name (at least 2 letters).',
+          username_taken_msg: 'Username already exists. Choose another or switch to Sign In.',
+          login_failed_msg: 'Invalid username or password.',
+          account_ready_toast: 'Account saved and synced automatically!',
+          comment_need_account: 'Please create an account or sign in first to comment.',
+          delete_btn: 'Delete',
+          tab_feed: 'Community Feed',
+          tab_scanner: 'Smart Scanner',
+          tab_history: 'History',
+          cat_all: 'All',
+          cat_recycling: 'Recycling',
+          cat_zero_waste: 'Zero Waste',
+          cat_gardening: 'Home Gardening',
+          cat_energy: 'Clean Energy',
+          topic_comments: 'Post Comments',
+          search_placeholder: 'Search posts...',
+          scanner_title: 'Smart Image Scanner',
+          scanner_desc: 'Take a photo or upload an image to detect the item and get tailored reuse and recycling ideas.',
+          scanner_drop_prompt: 'Open your camera or choose an image file',
+          open_camera_btn: 'Open Camera',
+          upload_photo_btn: 'Upload Image',
+          capture_btn: 'Capture Photo',
+          stop_camera_btn: 'Close Camera',
+          analyzing_text: 'Analyzing image...',
+          low_confidence_hint: 'Image clarity is low; move closer in good lighting for better accuracy.',
+          detected_heading: 'What is in the image?',
+          reuse_heading: 'How to reuse it?',
+          recycle_heading: 'How to recycle it?',
+          share_to_feed_btn: 'Share Analysis (+15 pts)',
+          scan_another_btn: 'Scan Another Image',
+          history_title: 'Activity & Scan History',
+          subtab_scans: 'Scan History',
+          subtab_posts: 'My Advice Posts',
+          post_modal_title: 'Post a New Eco Advice',
+          category_label: 'Category',
+          advice_content_label: 'Advice Content',
+          advice_placeholder: 'Write a real tip or idea...',
+          optional_photo_label: 'Optional Photo',
+          cancel_btn: 'Cancel',
+          publish_btn: 'Publish (+10 pts)',
+          profile_name_label: 'Display Name',
+          profile_handle_label: 'Username (@handle)',
+          profile_country_label: 'Country / Region',
+          profile_bio_label: 'Bio',
+          save_btn: 'Save',
+          tutorial_title: 'Quick Guide to VYRDIX',
+          notif_settings_title: 'Notification Settings',
+          notif_question_label: 'Do you want notifications?',
+          notif_yes_btn: 'Yes, notify me',
+          notif_no_btn: 'No notifications',
+          notif_topics_label: 'Choose categories and updates for notifications:',
+          prev_btn: 'Back',
+          next_btn: 'Next',
+          done_btn: 'Save & Start',
+          like_label: 'Like',
+          comment_placeholder: 'Add a comment...',
+          send_btn: 'Send',
+          no_posts_msg: 'No posts yet. Click "Post Advice" to publish the first post under your name.',
+          no_history_msg: 'No items in this section yet.',
+          notif_new_post: 'New post in category',
+          notif_new_comment: 'New comment on post',
+          toast_post_added: 'Post published and points saved (+10 pts)!',
+          toast_scan_shared: 'Analysis shared and points saved (+15 pts)!',
+          toast_profile_saved: 'Account details saved.',
+          toast_notif_saved: 'Notification preferences saved.',
+          toast_camera_error: 'Unable to access camera.'
+        },
+        fr: {
+          app_name: 'VYRDIX',
+          app_tagline: 'Réseau Mondial IA d’Écologie et de Réemploi',
+          pts_label: 'pts',
+          new_advice_btn: 'Publier un conseil',
+          stat_posts: 'Publications',
+          stat_scans: 'Analyses',
+          edit_profile_btn: 'Modifier le profil',
+          account_guest_prompt: 'Créez un compte ou connectez-vous pour synchroniser vos points.',
+          account_auth_btn: 'Compte / Connexion',
+          register_tab_btn: 'Créer un compte',
+          login_tab_btn: 'Connexion',
+          save_account_btn: 'Enregistrer et continuer',
+          must_choose_account_msg: 'Validez votre compte pour continuer.',
+          logout_btn: 'Quitter',
+          username_label: 'Identifiant (lettres et chiffres)',
+          password_label: 'Mot de passe (min 4 car.)',
+          verified_member_label: 'Compte actif',
+          invalid_username_msg: 'L’identifiant doit contenir 3 à 24 caractères (lettres, chiffres ou _ sans espace).',
+          invalid_password_msg: 'Le mot de passe doit contenir au moins 4 caractères sans espace.',
+          invalid_name_msg: 'Saisissez un nom valide (au moins 2 lettres).',
+          username_taken_msg: 'Cet identifiant existe déjà. Choisissez-en un autre ou connectez-vous.',
+          login_failed_msg: 'Identifiant ou mot de passe incorrect.',
+          account_ready_toast: 'Compte enregistré et synchronisé !',
+          comment_need_account: 'Créez un compte ou connectez-vous pour commenter.',
+          delete_btn: 'Supprimer',
+          tab_feed: 'Fil communautaire',
+          tab_scanner: 'Scanner malin',
+          tab_history: 'Historique',
+          cat_all: 'Tout',
+          cat_recycling: 'Recyclage',
+          cat_zero_waste: 'Zéro déchet',
+          cat_gardening: 'Jardinage',
+          cat_energy: 'Énergie propre',
+          topic_comments: 'Commentaires',
+          search_placeholder: 'Rechercher...',
+          scanner_title: 'Scanner d’Image Intelligent',
+          scanner_desc: 'Prenez ou importez une photo pour identifier l’objet et obtenir des idées adaptées de réemploi et recyclage.',
+          scanner_drop_prompt: 'Ouvrez la caméra ou choisissez une image',
+          open_camera_btn: 'Ouvrir la caméra',
+          upload_photo_btn: 'Importer une image',
+          capture_btn: 'Prendre la photo',
+          stop_camera_btn: 'Fermer la caméra',
+          analyzing_text: 'Analyse de l’image...',
+          low_confidence_hint: 'Netteté faible ; rapprochez l’objet sous un bon éclairage.',
+          detected_heading: 'Que contient l’image ?',
+          reuse_heading: 'Comment le réutiliser ?',
+          recycle_heading: 'Comment le recycler ?',
+          share_to_feed_btn: 'Partager l’analyse (+15 pts)',
+          scan_another_btn: 'Analyser une autre image',
+          history_title: 'Historique d’Activité',
+          subtab_scans: 'Analyses',
+          subtab_posts: 'Mes conseils',
+          post_modal_title: 'Publier un conseil écologique',
+          category_label: 'Catégorie',
+          advice_content_label: 'Contenu du conseil',
+          advice_placeholder: 'Écrivez un conseil réel...',
+          optional_photo_label: 'Photo facultative',
+          cancel_btn: 'Annuler',
+          publish_btn: 'Publier (+10 pts)',
+          profile_name_label: 'Nom affiché',
+          profile_handle_label: 'Identifiant (@handle)',
+          profile_country_label: 'Pays / Région',
+          profile_bio_label: 'Biographie',
+          save_btn: 'Enregistrer',
+          tutorial_title: 'Découvrir VYRDIX',
+          notif_settings_title: 'Paramètres de notification',
+          notif_question_label: 'Voulez-vous des notifications ?',
+          notif_yes_btn: 'Oui, m’avertir',
+          notif_no_btn: 'Pas de notifications',
+          notif_topics_label: 'Choisissez les catégories et commentaires à suivre :',
+          prev_btn: 'Précédent',
+          next_btn: 'Suivant',
+          done_btn: 'Enregistrer et commencer',
+          like_label: 'J’aime',
+          comment_placeholder: 'Ajouter un commentaire...',
+          send_btn: 'Envoyer',
+          no_posts_msg: 'Aucune publication pour l’instant. Cliquez sur "Publier un conseil".',
+          no_history_msg: 'Aucun élément ici pour le moment.',
+          notif_new_post: 'Nouveau post dans la catégorie',
+          notif_new_comment: 'Nouveau commentaire sur le post',
+          toast_post_added: 'Publication ajoutée et points enregistrés (+10 pts) !',
+          toast_scan_shared: 'Analyse partagée et points enregistrés (+15 pts) !',
+          toast_profile_saved: 'Profil enregistré.',
+          toast_notif_saved: 'Préférences de notification enregistrées.',
+          toast_camera_error: 'Caméra indisponible.'
+        },
+        es: {
+          app_name: 'VYRDIX',
+          app_tagline: 'Red Global IA de Sostenibilidad y Reutilización',
+          pts_label: 'pts',
+          new_advice_btn: 'Publicar consejo',
+          stat_posts: 'Publicaciones',
+          stat_scans: 'Escaneos',
+          edit_profile_btn: 'Editar perfil',
+          account_guest_prompt: 'Crea una cuenta o inicia sesión para sincronizar tus puntos.',
+          account_auth_btn: 'Cuenta / Acceso',
+          register_tab_btn: 'Crear cuenta',
+          login_tab_btn: 'Iniciar sesión',
+          save_account_btn: 'Guardar y continuar',
+          must_choose_account_msg: 'Guarda tu cuenta para avanzar.',
+          logout_btn: 'Salir',
+          username_label: 'Usuario (letras y números)',
+          password_label: 'Contraseña (mín. 4 car.)',
+          verified_member_label: 'Cuenta guardada',
+          invalid_username_msg: 'El usuario debe tener entre 3 y 24 caracteres (letras, números o _ sin espacios).',
+          invalid_password_msg: 'La contraseña debe tener al menos 4 caracteres sin espacios.',
+          invalid_name_msg: 'Escribe un nombre válido (al menos 2 letras).',
+          username_taken_msg: 'El usuario ya existe. Elige otro o inicia sesión.',
+          login_failed_msg: 'Usuario o contraseña incorrectos.',
+          account_ready_toast: '¡Cuenta guardada y sincronizada!',
+          comment_need_account: 'Crea una cuenta o inicia sesión primero para comentar.',
+          delete_btn: 'Eliminar',
+          tab_feed: 'Comunidad',
+          tab_scanner: 'Escáner inteligente',
+          tab_history: 'Historial',
+          cat_all: 'Todo',
+          cat_recycling: 'Reciclaje',
+          cat_zero_waste: 'Cero residuos',
+          cat_gardening: 'Huerto en casa',
+          cat_energy: 'Energía limpia',
+          topic_comments: 'Comentarios',
+          search_placeholder: 'Buscar...',
+          scanner_title: 'Escáner Inteligente de Imágenes',
+          scanner_desc: 'Toma o sube una foto para identificar el objeto y ver ideas de reutilización y reciclaje según su tipo.',
+          scanner_drop_prompt: 'Abre la cámara o sube una imagen',
+          open_camera_btn: 'Abrir cámara',
+          upload_photo_btn: 'Subir imagen',
+          capture_btn: 'Capturar foto',
+          stop_camera_btn: 'Cerrar cámara',
+          analyzing_text: 'Analizando imagen...',
+          low_confidence_hint: 'Claridad baja; acerca el objeto con buena iluminación para mayor precisión.',
+          detected_heading: '¿Qué hay en la imagen?',
+          reuse_heading: '¿Cómo reutilizarlo?',
+          recycle_heading: '¿Cómo reciclarlo?',
+          share_to_feed_btn: 'Compartir análisis (+15 pts)',
+          scan_another_btn: 'Escanear otra imagen',
+          history_title: 'Historial de Actividad',
+          subtab_scans: 'Escaneos',
+          subtab_posts: 'Mis consejos',
+          post_modal_title: 'Publicar un nuevo consejo ecológico',
+          category_label: 'Categoría',
+          advice_content_label: 'Contenido del consejo',
+          advice_placeholder: 'Escribe un consejo real...',
+          optional_photo_label: 'Foto opcional',
+          cancel_btn: 'Cancelar',
+          publish_btn: 'Publicar (+10 pts)',
+          profile_name_label: 'Nombre visible',
+          profile_handle_label: 'Usuario (@handle)',
+          profile_country_label: 'País / Región',
+          profile_bio_label: 'Biografía',
+          save_btn: 'Guardar',
+          tutorial_title: 'Guía rápida de VYRDIX',
+          notif_settings_title: 'Ajustes de notificaciones',
+          notif_question_label: '¿Quieres recibir notificaciones?',
+          notif_yes_btn: 'Sí, avisarme',
+          notif_no_btn: 'Sin notificaciones',
+          notif_topics_label: 'Elige las categorías y comentarios a seguir:',
+          prev_btn: 'Atrás',
+          next_btn: 'Siguiente',
+          done_btn: 'Guardar y empezar',
+          like_label: 'Me gusta',
+          comment_placeholder: 'Escribe un comentario...',
+          send_btn: 'Enviar',
+          no_posts_msg: 'Aún no hay publicaciones. Pulsa "Publicar consejo" para empezar.',
+          no_history_msg: 'No hay elementos aquí todavía.',
+          notif_new_post: 'Nueva publicación en la categoría',
+          notif_new_comment: 'Nuevo comentario en la publicación',
+          toast_post_added: '¡Publicado y puntos guardados (+10 pts)!',
+          toast_scan_shared: '¡Análisis compartido y puntos guardados (+15 pts)!',
+          toast_profile_saved: 'Cuenta guardada.',
+          toast_notif_saved: 'Preferencias de notificación guardadas.',
+          toast_camera_error: 'No se pudo acceder a la cámara.'
+        },
+        de: {
+          app_name: 'VYRDIX',
+          app_tagline: 'Globales KI-Netzwerk für Nachhaltigkeit & Upcycling',
+          pts_label: 'Pkt.',
+          new_advice_btn: 'Tipp teilen',
+          stat_posts: 'Beiträge',
+          stat_scans: 'Scans',
+          edit_profile_btn: 'Profil bearbeiten',
+          account_guest_prompt: 'Konto erstellen oder anmelden, um deine Punkte zu synchronisieren.',
+          account_auth_btn: 'Konto / Anmelden',
+          register_tab_btn: 'Konto erstellen',
+          login_tab_btn: 'Anmelden',
+          save_account_btn: 'Speichern & weiter',
+          must_choose_account_msg: 'Speichere dein Konto, um fortzufahren.',
+          logout_btn: 'Abmelden',
+          username_label: 'Benutzername (Buchstaben & Zahlen)',
+          password_label: 'Passwort (mind. 4 Zeichen)',
+          verified_member_label: 'Gespeichertes Konto',
+          invalid_username_msg: 'Benutzername muss 3–24 Zeichen haben (Buchstaben, Zahlen oder _ ohne Leerzeichen).',
+          invalid_password_msg: 'Passwort muss mindestens 4 Zeichen ohne Leerzeichen haben.',
+          invalid_name_msg: 'Gib einen gültigen Anzeigenamen ein (mind. 2 Buchstaben).',
+          username_taken_msg: 'Benutzername vergeben. Wähle einen anderen oder melde dich an.',
+          login_failed_msg: 'Benutzername oder Passwort falsch.',
+          account_ready_toast: 'Konto gespeichert und synchronisiert!',
+          comment_need_account: 'Bitte erst Konto erstellen oder anmelden, um zu kommentieren.',
+          delete_btn: 'Löschen',
+          tab_feed: 'Community-Feed',
+          tab_scanner: 'Smarter Scanner',
+          tab_history: 'Verlauf',
+          cat_all: 'Alle',
+          cat_recycling: 'Recycling',
+          cat_zero_waste: 'Zero Waste',
+          cat_gardening: 'Balkongarten',
+          cat_energy: 'Saubere Energie',
+          topic_comments: 'Kommentare',
+          search_placeholder: 'Suchen...',
+          scanner_title: 'Smarter Bild-Scanner',
+          scanner_desc: 'Foto aufnehmen oder Bild hochladen, um das Objekt zu erkennen und passende Wiederverwendungs- und Recycling-Tipps zu erhalten.',
+          scanner_drop_prompt: 'Kamera öffnen oder Bild auswählen',
+          open_camera_btn: 'Kamera öffnen',
+          upload_photo_btn: 'Bild hochladen',
+          capture_btn: 'Foto aufnehmen',
+          stop_camera_btn: 'Kamera schließen',
+          analyzing_text: 'Bild wird analysiert...',
+          low_confidence_hint: 'Geringe Bildschärfe; gehe bei gutem Licht näher heran.',
+          detected_heading: 'Was ist auf dem Bild zu sehen?',
+          reuse_heading: 'Wie wiederverwenden?',
+          recycle_heading: 'Wie recyceln?',
+          share_to_feed_btn: 'Analyse teilen (+15 Pkt.)',
+          scan_another_btn: 'Weiteres Bild scannen',
+          history_title: 'Aktivitäts- & Scan-Verlauf',
+          subtab_scans: 'Scans',
+          subtab_posts: 'Meine Tipps',
+          post_modal_title: 'Neuen Nachhaltigkeitstipp veröffentlichen',
+          category_label: 'Kategorie',
+          advice_content_label: 'Inhalt des Tipps',
+          advice_placeholder: 'Schreibe einen echten Tipp...',
+          optional_photo_label: 'Optionales Foto',
+          cancel_btn: 'Abbrechen',
+          publish_btn: 'Veröffentlichen (+10 Pkt.)',
+          profile_name_label: 'Anzeigename',
+          profile_handle_label: 'Nutzername (@handle)',
+          profile_country_label: 'Land / Region',
+          profile_bio_label: 'Kurzinfo',
+          save_btn: 'Speichern',
+          tutorial_title: 'Schnellstart für VYRDIX',
+          notif_settings_title: 'Benachrichtigungseinstellungen',
+          notif_question_label: 'Möchtest du Benachrichtigungen?',
+          notif_yes_btn: 'Ja, benachrichtigen',
+          notif_no_btn: 'Keine Benachrichtigungen',
+          notif_topics_label: 'Wähle Kategorien und Kommentare für Benachrichtigungen:',
+          prev_btn: 'Zurück',
+          next_btn: 'Weiter',
+          done_btn: 'Speichern & Starten',
+          like_label: 'Gefällt mir',
+          comment_placeholder: 'Kommentar hinzufügen...',
+          send_btn: 'Senden',
+          no_posts_msg: 'Noch keine Beiträge. Klicke auf "Tipp teilen", um den ersten Beitrag zu erstellen.',
+          no_history_msg: 'Noch keine Einträge vorhanden.',
+          notif_new_post: 'Neuer Beitrag in Kategorie',
+          notif_new_comment: 'Neuer Kommentar zum Beitrag',
+          toast_post_added: 'Beitrag veröffentlicht und Punkte gespeichert (+10 Pkt.)!',
+          toast_scan_shared: 'Analyse geteilt und Punkte gespeichert (+15 Pkt.)!',
+          toast_profile_saved: 'Kontodaten gespeichert.',
+          toast_notif_saved: 'Benachrichtigungen gespeichert.',
+          toast_camera_error: 'Kamera nicht verfügbar.'
+        }
+      };
+
+      const ADVICE_PROFILES = {
+        plastic: {
+          keywords: ['bottle', 'cup', 'bag', 'jug', 'bucket', 'container', 'plastic', 'wrapper', 'canister', 'pitcher', 'straw'],
+          ar: {
+            reuse: 'تحويلها إلى أصيص صغير للشتلات أو منظم أدوات مكتبية أو قمع صب أو وعاء تخزين جاف بعد غسلها جيداً.',
+            recycle: 'اشطفها من بقايا الطعام أو السوائل، واضغطها لتقليل حجمها، وضعها في حاوية تدوير البلاستيك حسب رقم الراتنج.'
+          },
+          en: {
+            reuse: 'Turn into a mini plant planter, desk organizer, funnel, or dry storage container after thorough washing.',
+            recycle: 'Rinse out residues, flatten to save space, and place in your local plastic recycling bin by resin type.'
+          },
+          fr: {
+            reuse: 'Transformez-la en pot de semis, pot à crayons, entonnoir ou boîte de rangement après lavage.',
+            recycle: 'Rincez les résidus, aplatissez et déposez dans le bac de recyclage plastique.'
+          },
+          es: {
+            reuse: 'Conviértela en maceta pequeña, organizador de escritorio, embudo o envase tras lavarla bien.',
+            recycle: 'Enjuaga los restos, aplástala para ahorrar espacio y llévala al contenedor de reciclaje plástico.'
+          },
+          de: {
+            reuse: 'Nach dem Spülen als kleinen Blumentopf, Stiftehalter, Trichter oder Vorratsdose weiterverwenden.',
+            recycle: 'Ausspülen, flach drücken und sortenrein in die Kunststoffsammlung geben.'
+          }
+        },
+        glass: {
+          keywords: ['glass', 'jar', 'wine', 'beer', 'goblet', 'vase', 'bottle'],
+          ar: {
+            reuse: 'استخدمها كبرطمان لحفظ البقوليات أو التوابل أو مزهرية أو كوب للشرب بعد تعقيمها.',
+            recycle: 'اشطفها جيداً وأزل الأغطية غير الزجاجية، ثم ضعها في حاوية تدوير الزجاج دون كسرها في أكياس ورقية.'
+          },
+          en: {
+            reuse: 'Use as a pantry jar for grains or spices, a flower vase, or a drinking glass after sanitizing.',
+            recycle: 'Rinse clean, remove non-glass lids, and place in glass recycling without bagging in loose shards.'
+          },
+          fr: {
+            reuse: 'Utilisez-la comme bocal pour céréales ou épices, vase ou verre après nettoyage.',
+            recycle: 'Rincez, retirez les couvercles non en verre et déposez au recyclage du verre.'
+          },
+          es: {
+            reuse: 'Úsala como frasco para granos o especias, florero o vaso tras limpiarla bien.',
+            recycle: 'Enjuágala, quita tapas que no sean de vidrio y deposítala en el reciclaje de vidrio.'
+          },
+          de: {
+            reuse: 'Nach dem Reinigen als Vorratsglas für Hülsenfrüchte/Gewürze, Vase oder Trinkglas nutzen.',
+            recycle: 'Ausspülen, Deckel trennen und nach Farbe sortiert ins Altglas geben.'
+          }
+        },
+        paper: {
+          keywords: ['book', 'magazine', 'newspaper', 'envelope', 'carton', 'box', 'paper', 'menu', 'notebook'],
+          ar: {
+            reuse: 'استخدم الورق أو الكرتون كحشو لحماية الطرود أو فواصل أدراج أو مسودات أو قاعدة لحماية سطح العمل.',
+            recycle: 'أزل الأشرطة اللاصقة أو البلاستيك الملتصق، افرد الكرتون، وضعه جافاً في مسار تدوير الورق والكرتون.'
+          },
+          en: {
+            reuse: 'Use paper or cardboard as packing filler, drawer dividers, scratch pads, or a work-surface protector.',
+            recycle: 'Remove tape or plastic film, flatten boxes, and recycle clean dry paper and cardboard.'
+          },
+          fr: {
+            reuse: 'Réutilisez comme calage de colis, séparateurs de tiroir, brouillons ou protection de surface.',
+            recycle: 'Retirez adhésifs et films plastiques, aplatissez les cartons et recyclez au sec.'
+          },
+          es: {
+            reuse: 'Úsalo como relleno para envíos, separadores de cajones, borradores o protector de mesa.',
+            recycle: 'Retira cintas o plásticos, aplana las cajas y recicla el papel y cartón limpios y secos.'
+          },
+          de: {
+            reuse: 'Als Füllmaterial für Pakete, Schubladenteiler, Notizpapier oder Unterlage weiterverwenden.',
+            recycle: 'Klebeband und Folien entfernen, Kartons flachlegen und trocken ins Altpapier geben.'
+          }
+        },
+        electronics: {
+          keywords: ['laptop', 'computer', 'phone', 'cellphone', 'monitor', 'keyboard', 'mouse', 'camera', 'television', 'screen', 'remote', 'charger', 'cable', 'speaker', 'watch'],
+          ar: {
+            reuse: 'إذا كان يعمل، أعد توظيفه كجهاز عرض أو شاشة إضافية أو تبرع به لمدرسة أو مركز تعليمي بعد مسح البيانات.',
+            recycle: 'لا ترمه في النفايات المنزلية؛ سلمه إلى مركز تجميع النفايات الإلكترونية (E-waste) لفصل المعادن والبطاريات بأمان.'
+          },
+          en: {
+            reuse: 'If still working, repurpose as a secondary display, media station, or donate after wiping personal data.',
+            recycle: 'Do not put in regular trash; drop off at a certified e-waste collection point for safe component recovery.'
+          },
+          fr: {
+            reuse: 'S’il fonctionne encore, réutilisez-le comme écran secondaire ou donnez-le après effacement des données.',
+            recycle: 'Ne jetez pas avec les ordures ménagères ; déposez-le en point de collecte DEEE.'
+          },
+          es: {
+            reuse: 'Si funciona, reutilízalo como pantalla secundaria o dónalo tras borrar tus datos personales.',
+            recycle: 'No lo tires a la basura común; llévalo a un punto limpio de residuos electrónicos (RAEE).'
+          },
+          de: {
+            reuse: 'Falls noch funktionsfähig, als Zweitmonitor nutzen oder nach dem Löschen aller Daten spenden.',
+            recycle: 'Nicht in den Hausmüll geben; bei einer Sammelstelle für Elektroschrott fachgerecht abgeben.'
+          }
+        },
+        textile: {
+          keywords: ['shirt', 'jersey', 'sweater', 'coat', 'jacket', 'jeans', 'trouser', 'dress', 'shoe', 'sneaker', 'boot', 'hat', 'sock', 'glove', 'bag', 'backpack', 'towel', 'curtain'],
+          ar: {
+            reuse: 'حوّل الأقمشة السليمة إلى فوط تنظيف منزلية أو أكياس قماشية للتسوق أو وسائد صغيرة بعد غسلها.',
+            recycle: 'أعد التدوير عبر صناديق جمع الملابس والمنسوجات لإنتاج ألياف عزل أو خامات نسيجية جديدة.'
+          },
+          en: {
+            reuse: 'Cut clean fabric into reusable cleaning rags, tote bags, or cushion covers after washing.',
+            recycle: 'Drop off at textile recycling bins so fibers can be recovered into insulation or new yarn.'
+          },
+          fr: {
+            reuse: 'Découpez les tissus propres en chiffons lavables, sacs cabas ou housses après lavage.',
+            recycle: 'Déposez en borne textile pour valoriser les fibres en isolants ou nouveaux textiles.'
+          },
+          es: {
+            reuse: 'Reutiliza telas limpias como paños de limpieza, bolsas o fundas tras lavarlas.',
+            recycle: 'Llévalas a contenedores textiles para reciclar las fibras de forma responsable.'
+          },
+          de: {
+            reuse: 'Saubere Stoffe nach dem Waschen als Putzlappen, Beutel oder Kissenbezüge weiterverwenden.',
+            recycle: 'Über Altkleider- bzw. Textilsammlungen zur Faserverwertung abgeben.'
+          }
+        },
+        plant_food: {
+          keywords: ['banana', 'apple', 'orange', 'lemon', 'strawberry', 'broccoli', 'carrot', 'potato', 'tomato', 'cucumber', 'flower', 'plant', 'tree', 'mushroom', 'corn', 'bread'],
+          ar: {
+            reuse: 'بقايا الخضار والفواكه والنباتات مناسبة لصنع سماد عضوي (كومبوست) يغذي التربة والزراعة المنزلية.',
+            recycle: 'أضفها إلى سماد الكومبوست المنزلي أو مسار النفايات العضوية المخصص لتقليل انبعاثات الميثان في المدافن.'
+          },
+          en: {
+            reuse: 'Fruit/vegetable scraps and plant trimmings are ideal for composting to enrich soil and home plants.',
+            recycle: 'Compost at home or place in organic/green waste bins rather than landfill trash.'
+          },
+          fr: {
+            reuse: 'Les épluchures et restes végétaux font un excellent compost pour enrichir la terre.',
+            recycle: 'Compotez-les ou déposez-les dans la collecte des biodéchets.'
+          },
+          es: {
+            reuse: 'Los restos vegetales y podas sirven para hacer compost y nutrir plantas o suelos.',
+            recycle: 'Llévalos a compostaje o al contenedor orgánico en lugar de la basura general.'
+          },
+          de: {
+            reuse: 'Pflanzenreste und Schalen eignen sich ideal für Kompost zur Nährstoffversorgung von Erde.',
+            recycle: 'Kompostieren oder in die Biotonne statt in den Restmüll geben.'
+          }
+        },
+        metal: {
+          keywords: ['can', 'tin', 'pan', 'pot', 'kettle', 'hammer', 'screwdriver', 'wrench', 'nail', 'screw', 'coin', 'spoon', 'fork', 'knife', 'bicycle'],
+          ar: {
+            reuse: 'استخدم العلب أو الأدوات المعدنية السليمة في الورشة أو المنزل لتنظيم المسامير والعدد أو كأصيص متين.',
+            recycle: 'نظّفها من البقايا وضعها في مسار تدوير المعادن؛ فالمعادن قابلة لإعادة الصهر والتدوير بكفاءة عالية.'
+          },
+          en: {
+            reuse: 'Repurpose intact metal tins or tools in your workshop or home for small parts storage or sturdy planters.',
+            recycle: 'Rinse off residue and place in metal recycling; metals retain value across repeated recycling cycles.'
+          },
+          fr: {
+            reuse: 'Réutilisez boîtes métalliques ou outils en bon état pour ranger petites pièces ou bricoler.',
+            recycle: 'Rincez et déposez au recyclage des métaux, très bien valorisés au recyclage.'
+          },
+          es: {
+            reuse: 'Reutiliza latas o herramientas en buen estado para guardar piezas pequeñas o tareas del hogar.',
+            recycle: 'Límpialas y llévalas al reciclaje de metales para su fundición y reaprovechamiento.'
+          },
+          de: {
+            reuse: 'Intakte Metalldosen oder Werkzeuge für Kleinteile oder Werkstattzwecke weiterverwenden.',
+            recycle: 'Ausspülen und ins Altmetall geben; Metalle lassen sich hochwertig recyceln.'
+          }
+        },
+        general: {
+          ar: {
+            reuse: 'افحص حالة العنصر: إذا كان سليماً فأعد استخدامه في غرض مشابه أو تبرع به، أو فكّه للاستفادة من أجزائه السليمة.',
+            recycle: 'صنّف الخامة الظاهرة في العنصر (بلاستيك، زجاج، معدن، ورق، قماش، أو إلكترونيات) واتبع تعليمات الفرز المحلية.'
+          },
+          en: {
+            reuse: 'Check its condition: reuse it for a practical task, donate if usable, or salvage intact parts.',
+            recycle: 'Identify its main material (plastic, glass, metal, paper, fabric, or electronics) and follow local sorting rules.'
+          },
+          fr: {
+            reuse: 'Vérifiez son état : réutilisez-le, donnez-le s’il est fonctionnel ou récupérez ses pièces utiles.',
+            recycle: 'Identifiez la matière principale (plastique, verre, métal, papier, textile, électronique) et triez selon les consignes locales.'
+          },
+          es: {
+            reuse: 'Revisa su estado: reutilízalo, dónalo si está en buen estado o aprovecha piezas útiles.',
+            recycle: 'Identifica su material principal (plástico, vidrio, metal, papel, textil o electrónica) y sepáralo para reciclar.'
+          },
+          de: {
+            reuse: 'Zustand prüfen: weiterverwenden, bei gutem Zustand spenden oder intakte Teile ausbauen.',
+            recycle: 'Hauptmaterial bestimmen (Kunststoff, Glas, Metall, Papier, Textil oder Elektronik) und passend trennen.'
+          }
+        }
+      };
+
+      const TUTORIAL_STEPS = {
+        ar: [
+          { title: '1. حسابك ومزامنته التلقائية', text: 'سجّل دخولك أو أنشئ حسابك حتى تُحفظ نقاطك وتُحدّث تلقائياً على أجهزتك.' },
+          { title: '2. تحليل ذكي مخصص حسب الصورة', text: 'ارفع صورة أو صوّر بالكاميرا ليتعرف الذكاء الاصطناعي على العنصر ويقترح إعادة استخدام وتدوير مناسبة.' },
+          { title: '3. تفضيلات الإشعارات', text: 'اختر هل تريد إشعارات للبوستات الجديدة حسب التصنيف والتعليقات بضغطة واحدة.' }
+        ],
+        en: [
+          { title: '1. Your Account & Auto-Sync', text: 'Sign in or create your account so your points stay synced automatically across devices.' },
+          { title: '2. Tailored AI Image Analysis', text: 'Upload or snap a photo to detect the item and get reuse and recycling tips matched to its material.' },
+          { title: '3. Notification Preferences', text: 'Choose whether to receive notifications for categorized posts and comments with one tap.' }
+        ],
+        fr: [
+          { title: '1. Compte et synchronisation auto', text: 'Connectez-vous ou créez un compte pour garder vos points synchronisés automatiquement.' },
+          { title: '2. Analyse IA adaptée à l’image', text: 'Importez ou prenez une photo pour obtenir des conseils de réemploi et recyclage adaptés.' },
+          { title: '3. Préférences de notification', text: 'Choisissez si vous voulez des alertes pour les posts par catégorie et commentaires.' }
+        ],
+        es: [
+          { title: '1. Tu cuenta y sincronización auto', text: 'Inicia sesión o crea tu cuenta para mantener tus puntos sincronizados automáticamente.' },
+          { title: '2. Análisis IA adaptado a la foto', text: 'Sube o toma una foto para ver ideas de reutilización y reciclaje según su tipo.' },
+          { title: '3. Preferencias de notificación', text: 'Elige si deseas notificaciones de publicaciones por categoría y comentarios.' }
+        ],
+        de: [
+          { title: '1. Konto & Auto-Synchronisierung', text: 'Melde dich an oder erstelle ein Konto, damit deine Punkte automatisch synchron bleiben.' },
+          { title: '2. Passende KI-Bildanalyse', text: 'Lade ein Bild hoch oder mache ein Foto für passende Wiederverwendungs- und Recycling-Tipps.' },
+          { title: '3. Benachrichtigungen', text: 'Wähle per Klick, ob du Benachrichtigungen zu Kategorien und Kommentaren möchtest.' }
+        ]
+      };
+
+      const translationCache = new Map();
+      const pendingTranslations = new Set();
+
+      function detectLikelyLang(text) {
+        if (/[\u0600-\u06FF]/.test(text)) return 'ar';
+        return 'en';
+      }
+
+      async function translateDynamicText(text, targetLang) {
+        const clean = String(text || '').trim();
+        if (!clean || !targetLang) return clean;
+        const sourceLang = detectLikelyLang(clean);
+        if (sourceLang === targetLang) return clean;
+
+        const cacheKey = `${sourceLang}->${targetLang}::${clean}`;
+        if (translationCache.has(cacheKey)) {
+          return translationCache.get(cacheKey);
+        }
+        if (pendingTranslations.has(cacheKey)) {
+          return clean;
+        }
+        pendingTranslations.add(cacheKey);
+        try {
+          const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean.slice(0, 450))}&langpair=${sourceLang}|${targetLang}`;
+          const res = await fetch(url);
+          if (res.ok) {
+            const data = await res.json();
+            const out = data && data.responseData && data.responseData.translatedText;
+            if (out && typeof out === 'string' && !out.toUpperCase().includes('MYMEMORY WARNING')) {
+              translationCache.set(cacheKey, out);
+              return out;
+            }
+          }
+        } catch (_) {}
+        finally {
+          pendingTranslations.delete(cacheKey);
+        }
+        return clean;
+      }
+
+      async function translateVisibleFeedPosts() {
+        const currentLang = state.lang;
+        let updatedAny = false;
+        for (const post of state.posts) {
+          if (!post || !post.content) continue;
+          const src = detectLikelyLang(post.content);
+          if (src !== currentLang) {
+            const key = `${src}->${currentLang}::${post.content.trim()}`;
+            if (!translationCache.has(key)) {
+              const translated = await translateDynamicText(post.content, currentLang);
+              if (translated && translated !== post.content.trim()) {
+                updatedAny = true;
+              }
+            }
+          }
+        }
+        if (updatedAny && state.lang === currentLang) {
+          renderFeed();
+          renderHistory();
+        }
+      }
+
+      function getRenderedPostContent(post) {
+        const raw = String(post?.content || '');
+        const src = detectLikelyLang(raw);
+        if (src === state.lang) return raw;
+        const key = `${src}->${state.lang}::${raw.trim()}`;
+        return translationCache.get(key) || raw;
+      }
+
+      function isValidUsername(u) {
+        const clean = String(u || '').trim().toLowerCase();
+        return /^[a-z0-9_]{3,24}$/.test(clean);
+      }
+
+      function isValidPassword(p) {
+        const val = String(p || '');
+        return val.length >= 4 && val.length <= 40 && !/\s/.test(val);
+      }
+
+      function isValidDisplayName(n) {
+        const cleaned = String(n || '').replace(/\s+/g, ' ').trim();
+        return cleaned.length >= 2 && /[\p{L}]/u.test(cleaned);
+      }
+
+      async function hashPassword(username, password) {
+        const raw = `vyrdix_salt_2026:${String(username).toLowerCase()}:${String(password)}`;
+        if (window.crypto && window.crypto.subtle) {
+          const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw));
+          return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+        }
+        let h = 0;
+        for (let i = 0; i < raw.length; i++) {
+          h = ((h << 5) - h) + raw.charCodeAt(i);
+          h |= 0;
+        }
+        return 'h_' + Math.abs(h).toString(16);
+      }
+
+      function getOrCreateDeviceUserId() {
+        try {
+          let uid = localStorage.getItem('vyrdix_device_uid');
+          if (!uid) {
+            uid = 'usr_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36);
+            localStorage.setItem('vyrdix_device_uid', uid);
+          }
+          return uid;
+        } catch (_) {
+          return 'usr_guest';
+        }
+      }
+
+      function loadState() {
+        const defaultUid = getOrCreateDeviceUserId();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            return {
+              userId: parsed.userId || defaultUid,
+              authenticated: Boolean(parsed.authenticated),
+              username: parsed.username || '',
+              passHash: parsed.passHash || '',
+              lang: LANG_CONFIG[parsed.lang] ? parsed.lang : 'ar',
+              darkMode: Boolean(parsed.darkMode),
+              points: typeof parsed.points === 'number' ? parsed.points : 0,
+              tutorialDone: Boolean(parsed.tutorialDone),
+              notifications: {
+                enabled: Boolean(parsed.notifications?.enabled),
+                topics: Array.isArray(parsed.notifications?.topics)
+                  ? parsed.notifications.topics
+                  : ['recycling', 'zero_waste', 'gardening', 'energy', 'comments']
+              },
+              profile: {
+                name: parsed.profile?.name || 'VYRDIX Explorer',
+                handle: parsed.profile?.handle || '@vyrdix',
+                country: parsed.profile?.country || '🌍 Global',
+                bio: parsed.profile?.bio || 'Sharing practical reuse ideas, zero-waste habits, and everyday circular living worldwide.'
+              },
+              posts: Array.isArray(parsed.posts) ? parsed.posts : [],
+              scans: Array.isArray(parsed.scans) ? parsed.scans : []
+            };
+          }
+        } catch (_) {}
+        return {
+          userId: defaultUid,
+          authenticated: false,
+          username: '',
+          passHash: '',
+          lang: 'ar',
+          darkMode: false,
+          points: 0,
+          tutorialDone: false,
+          notifications: {
+            enabled: false,
+            topics: ['recycling', 'zero_waste', 'gardening', 'energy', 'comments']
+          },
+          profile: {
+            name: 'VYRDIX Explorer',
+            handle: '@vyrdix',
+            country: '🌍 Global',
+            bio: 'Sharing practical reuse ideas, zero-waste habits, and everyday circular living worldwide.'
+          },
+          posts: [],
+          scans: []
+        };
+      }
+
+      function readSharedPosts() {
+        try {
+          const raw = localStorage.getItem(SHARED_POSTS_KEY);
+          if (raw) {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr)) return arr;
+          }
+        } catch (_) {}
+        return [];
+      }
+
+      function normalizeLikedBy(post) {
+        const list = Array.isArray(post?.likedBy) ? post.likedBy.filter(Boolean) : [];
+        return Array.from(new Set(list));
+      }
+
+      function mergePosts(localPosts, sharedPosts) {
+        const map = new Map();
+        [...(sharedPosts || []), ...(localPosts || [])].forEach((p) => {
+          if (!p || !p.id) return;
+          const existing = map.get(p.id);
+          const pLikedBy = normalizeLikedBy(p);
+          if (!existing) {
+            map.set(p.id, {
+              ...p,
+              likedBy: pLikedBy,
+              likes: pLikedBy.length
+            });
+          } else {
+            const commentsByKey = new Map();
+            [...(existing.comments || []), ...(p.comments || [])].forEach((c) => {
+              const key = `${c.username || ''}::${c.author || ''}::${c.text || ''}`;
+              commentsByKey.set(key, c);
+            });
+            const mergedLikedBy = Array.from(new Set([...(existing.likedBy || []), ...pLikedBy]));
+            map.set(p.id, {
+              ...existing,
+              ...p,
+              likedBy: mergedLikedBy,
+              likes: mergedLikedBy.length,
+              comments: Array.from(commentsByKey.values())
+            });
+          }
+        });
+        return Array.from(map.values()).sort((a, b) => {
+          const idA = Number(String(a.id || '').replace(/\D+/g, '')) || 0;
+          const idB = Number(String(b.id || '').replace(/\D+/g, '')) || 0;
+          return idB - idA;
+        });
+      }
+
+      function compressImageDataUrl(dataUrl, maxWidth = 720, quality = 0.72) {
+        return new Promise((resolve) => {
+          if (!dataUrl || !dataUrl.startsWith('data:image')) {
+            resolve(dataUrl || '');
+            return;
+          }
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / (img.width || maxWidth));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round((img.width || maxWidth) * scale);
+            canvas.height = Math.round((img.height || maxWidth) * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => resolve(dataUrl);
+          img.src = dataUrl;
+        });
+      }
+
+      async function pullCloudData() {
+        try {
+          const res = await fetch(CLOUD_BIN_URL, { cache: 'no-store' });
+          if (!res.ok) return null;
+          const data = await res.json();
+          if (!data || typeof data !== 'object') return { posts: [], users: {} };
+          return {
+            posts: Array.isArray(data.posts) ? data.posts : [],
+            users: data.users && typeof data.users === 'object' ? data.users : {}
+          };
+        } catch (_) {
+          return null;
+        }
+      }
+
+      async function pushCloudData(postsArray, usersMap) {
+        try {
+          const payload = JSON.stringify({
+            posts: postsArray || [],
+            users: usersMap || {}
+          });
+          const res = await fetch(CLOUD_BIN_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: payload
+          });
+          if (!res.ok) {
+            await fetch(CLOUD_BIN_URL, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: payload
+            });
+          }
+        } catch (_) {}
+      }
+
+      let state = loadState();
+      state.posts = mergePosts(state.posts, readSharedPosts());
+      let cloudUsersMap = {};
+
+      let activeTab = 'feed';
+      let activeCategory = 'all';
+      let activeHistorySubtab = 'scans';
+      let currentScan = null;
+      let tutorialIndex = 0;
+      let tutorialSettingsOnly = false;
+      let tutorialAccountResolved = Boolean(state.authenticated && state.username);
+      let authModalMode = 'register';
+      let tutAuthMode = 'register';
+      let cameraStream = null;
+      let newPostImageUrl = '';
+      let mobileNetModel = null;
+      let isSyncingCloud = false;
+      const syncChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel(CHANNEL_NAME) : null;
+
+      function buildCurrentUserRecord() {
+        return {
+          userId: state.userId,
+          authenticated: state.authenticated,
+          username: state.username || '',
+          passHash: state.passHash || '',
+          profile: state.profile,
+          points: state.points,
+          scans: state.scans,
+          notifications: state.notifications,
+          updatedAt: Date.now()
+        };
+      }
+
+      function applyRemoteUserRecordIfExists(usersMap) {
+        if (!usersMap || typeof usersMap !== 'object') return;
+        const remote = usersMap[state.userId];
+        if (!remote) return;
+        const localUpdated = state._updatedAt || 0;
+        if ((remote.updatedAt || 0) > localUpdated) {
+          state.points = Math.max(state.points, typeof remote.points === 'number' ? remote.points : 0);
+          if (Array.isArray(remote.scans) && remote.scans.length > state.scans.length) {
+            state.scans = remote.scans;
+          }
+          if (remote.profile) {
+            state.profile = { ...state.profile, ...remote.profile };
+          }
+          state._updatedAt = remote.updatedAt || Date.now();
+        }
+      }
+
+      async function syncAllToCloud(notifyMeta) {
+        state._updatedAt = Date.now();
+        const remoteData = await pullCloudData();
+        const remotePosts = remoteData ? remoteData.posts : [];
+        cloudUsersMap = remoteData && remoteData.users ? { ...remoteData.users } : {};
+
+        const merged = mergePosts(state.posts, mergePosts(readSharedPosts(), remotePosts));
+        state.posts = merged;
+        applyRemoteUserRecordIfExists(cloudUsersMap);
+        cloudUsersMap[state.userId] = buildCurrentUserRecord();
+
+        try {
+          localStorage.setItem(SHARED_POSTS_KEY, JSON.stringify(merged));
+        } catch (_) {}
+        saveState();
+        renderProfile();
+        renderFeed();
+        renderHistory();
+        translateVisibleFeedPosts();
+
+        await pushCloudData(merged, cloudUsersMap);
+
+        if (syncChannel) {
+          try {
+            syncChannel.postMessage({ type: 'posts_updated', posts: merged, notifyMeta: notifyMeta || null });
+          } catch (_) {}
+        }
+      }
+
+      async function refreshFromCloudLoop() {
+        if (isSyncingCloud) return;
+        isSyncingCloud = true;
+        try {
+          const remoteData = await pullCloudData();
+          if (!remoteData) return;
+          cloudUsersMap = remoteData.users || {};
+          applyRemoteUserRecordIfExists(cloudUsersMap);
+
+          const prevIds = new Set(state.posts.map((p) => p.id));
+          const merged = mergePosts(state.posts, remoteData.posts || []);
+          const added = merged.filter((p) => !prevIds.has(p.id));
+          const changed = JSON.stringify(merged) !== JSON.stringify(state.posts);
+          if (changed || added.length) {
+            state.posts = merged;
+            try {
+              localStorage.setItem(SHARED_POSTS_KEY, JSON.stringify(merged));
+            } catch (_) {}
+            saveState();
+            renderProfile();
+            renderFeed();
+            renderHistory();
+            translateVisibleFeedPosts();
+            if (added.length) {
+              const latest = added[0];
+              triggerNotification(
+                latest.category || 'recycling',
+                `${t('notif_new_post')} ${t('cat_' + (latest.category || 'recycling'))}`,
+                latest.content || ''
+              );
+            }
+          }
+        } finally {
+          isSyncingCloud = false;
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+      }
+
+      function t(key) {
+        return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+      }
+
+      function topicLabel(topicKey) {
+        if (topicKey === 'comments') return t('topic_comments');
+        return t('cat_' + topicKey);
+      }
+
+      function showToast(msg) {
+        const box = document.getElementById('toast-box');
+        box.textContent = msg;
+        box.classList.remove('hidden');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => box.classList.add('hidden'), 3200);
+      }
+
+      function triggerNotification(topicKey, title, body) {
+        if (!state.notifications.enabled) return;
+        if (!state.notifications.topics.includes(topicKey)) return;
+
+        showToast(`${title}: ${body}`);
+
+        if ('Notification' in window && Notification.permission === 'granted') {
+          try {
+            new Notification(title, { body });
+          } catch (_) {}
+        }
+      }
+
+      async function requestBrowserNotifPermissionIfNeeded() {
+        if (!('Notification' in window)) return;
+        if (Notification.permission === 'default') {
+          try {
+            await Notification.requestPermission();
+          } catch (_) {}
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function applyTheme() {
+        document.body.classList.toggle('dark-mode', state.darkMode);
+        document.getElementById('theme-toggle-btn').textContent = state.darkMode ? '☀️' : '🌙';
+      }
+
+      function applyLanguage() {
+        const cfg = LANG_CONFIG[state.lang] || LANG_CONFIG.ar;
+        document.documentElement.lang = state.lang;
+        document.documentElement.dir = cfg.dir;
+        document.getElementById('lang-select').value = state.lang;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const k = el.getAttribute('data-i18n');
+          el.textContent = t(k);
+        });
+
+        document.getElementById('feed-search').placeholder = t('search_placeholder');
+        document.getElementById('post-content-input').placeholder = t('advice_placeholder');
+
+        renderCategorySelect();
+        renderCategoryPills();
+        renderNotifTopicChips();
+        renderProfile();
+        renderAccountStatusBox();
+        renderFeed();
+        renderHistory();
+        translateVisibleFeedPosts();
+
+        if (currentScan) {
+          const rebuilt = buildAdviceForLabels(currentScan.rawLabels || [], currentScan.detected);
+          currentScan.analysis = { ...rebuilt, detected: currentScan.detected };
+          renderScanResult(currentScan);
+        }
+        if (!document.getElementById('tutorial-modal').classList.contains('hidden')) {
+          renderTutorialStep();
+        }
+      }
+
+      function renderAccountStatusBox() {
+        const statusEl = document.getElementById('account-status-text');
+        const logoutBtn = document.getElementById('account-logout-btn');
+        const authBtn = document.getElementById('open-auth-modal-btn');
+
+        if (state.authenticated && state.username) {
+          statusEl.innerHTML = `<strong>${escapeHtml(state.profile.name)}</strong> (@${escapeHtml(state.username)}) <span class="verified-badge">✓ ${escapeHtml(t('verified_member_label'))}</span>`;
+          logoutBtn.classList.remove('hidden');
+          authBtn.textContent = t('account_auth_btn');
+        } else {
+          statusEl.textContent = t('account_guest_prompt');
+          logoutBtn.classList.add('hidden');
+          authBtn.textContent = t('account_auth_btn');
+        }
+      }
+
+      async function registerOrLoginUser({ mode, usernameInput, passwordInput, displayNameInput }) {
+        const cleanUser = String(usernameInput || '').trim().toLowerCase();
+        const rawPass = String(passwordInput || '');
+        const cleanDisplay = String(displayNameInput || '').replace(/\s+/g, ' ').trim();
+
+        if (!isValidUsername(cleanUser)) {
+          return { ok: false, error: t('invalid_username_msg') };
+        }
+        if (!isValidPassword(rawPass)) {
+          return { ok: false, error: t('invalid_password_msg') };
+        }
+        if (mode === 'register' && !isValidDisplayName(cleanDisplay)) {
+          return { ok: false, error: t('invalid_name_msg') };
+        }
+
+        const remoteData = await pullCloudData();
+        cloudUsersMap = remoteData && remoteData.users ? { ...remoteData.users } : {};
+        const accountUid = 'acc_' + cleanUser;
+        const passDigest = await hashPassword(cleanUser, rawPass);
+        const existingAccount = cloudUsersMap[accountUid];
+
+        if (mode === 'register') {
+          if (existingAccount && existingAccount.passHash && existingAccount.passHash !== passDigest) {
+            return { ok: false, error: t('username_taken_msg') };
+          }
+          state.userId = accountUid;
+          state.authenticated = true;
+          state.username = cleanUser;
+          state.passHash = passDigest;
+          state.profile = {
+            name: cleanDisplay,
+            handle: '@' + cleanUser,
+            country: state.profile.country || '🌍 Global',
+            bio: state.profile.bio
+          };
+          if (existingAccount) {
+            state.points = Math.max(state.points, existingAccount.points || 0);
+            state.scans = Array.isArray(existingAccount.scans) ? existingAccount.scans : state.scans;
+          }
+        } else {
+          if (!existingAccount || existingAccount.passHash !== passDigest) {
+            return { ok: false, error: t('login_failed_msg') };
+          }
+          state.userId = accountUid;
+          state.authenticated = true;
+          state.username = cleanUser;
+          state.passHash = passDigest;
+          state.points = typeof existingAccount.points === 'number' ? existingAccount.points : 0;
+          state.scans = Array.isArray(existingAccount.scans) ? existingAccount.scans : [];
+          state.profile = {
+            name: existingAccount.profile?.name || cleanUser,
+            handle: '@' + cleanUser,
+            country: existingAccount.profile?.country || '🌍 Global',
+            bio: existingAccount.profile?.bio || state.profile.bio
+          };
+          if (existingAccount.notifications) {
+            state.notifications = existingAccount.notifications;
+          }
+        }
+
+        tutorialAccountResolved = true;
+        try {
+          localStorage.setItem('vyrdix_device_uid', accountUid);
+        } catch (_) {}
+
+        saveState();
+        renderProfile();
+        renderAccountStatusBox();
+        renderFeed();
+        renderHistory();
+        await syncAllToCloud();
+        return { ok: true };
+      }
+
+      function renderProfile() {
+        const initials = (state.profile.name || 'VY').trim().slice(0, 2).toUpperCase();
+        document.getElementById('profile-avatar').textContent = initials;
+        document.getElementById('profile-display-name').textContent = state.profile.name;
+        const cleanHandle = state.profile.handle.startsWith('@') ? state.profile.handle : '@' + state.profile.handle;
+        document.getElementById('profile-handle-country').textContent = `${cleanHandle} · ${state.profile.country}`;
+        document.getElementById('profile-bio-text').textContent = state.profile.bio;
+        document.getElementById('header-points').textContent = state.points;
+        const minePostsCount = state.posts.filter((p) => p.ownerId === state.userId || p.handle === state.profile.handle).length;
+        document.getElementById('stat-posts-count').textContent = minePostsCount;
+        document.getElementById('stat-scans-count').textContent = state.scans.length;
+      }
+
+      function renderCategoryPills() {
+        const wrap = document.getElementById('category-pills');
+        wrap.innerHTML = '';
+        CATEGORIES.forEach((cat) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cat-pill' + (activeCategory === cat ? ' active' : '');
+          btn.textContent = t('cat_' + cat);
+          btn.addEventListener('click', () => {
+            activeCategory = cat;
+            renderCategoryPills();
+            renderFeed();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderCategorySelect() {
+        const sel = document.getElementById('post-category-select');
+        const prev = sel.value || 'recycling';
+        sel.innerHTML = '';
+        CATEGORIES.filter((c) => c !== 'all').forEach((cat) => {
+          const opt = document.createElement('option');
+          opt.value = cat;
+          opt.textContent = t('cat_' + cat);
+          sel.appendChild(opt);
+        });
+        sel.value = prev;
+      }
+
+      function renderNotifTopicChips() {
+        const wrap = document.getElementById('notif-topic-chips');
+        wrap.innerHTML = '';
+        NOTIF_TOPICS.forEach((topicKey) => {
+          const selected = state.notifications.topics.includes(topicKey);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'topic-chip' + (selected ? ' selected' : '');
+          btn.textContent = topicLabel(topicKey);
+          btn.addEventListener('click', () => {
+            if (state.notifications.topics.includes(topicKey)) {
+              state.notifications.topics = state.notifications.topics.filter((x) => x !== topicKey);
+            } else {
+              state.notifications.topics.push(topicKey);
+            }
+            saveState();
+            renderNotifTopicChips();
+          });
+          wrap.appendChild(btn);
+        });
+
+        document.getElementById('notif-choice-yes').classList.toggle('active', state.notifications.enabled);
+        document.getElementById('notif-choice-no').classList.toggle('active', !state.notifications.enabled);
+        document.getElementById('notif-topics-panel').classList.toggle('hidden', !state.notifications.enabled);
+      }
+
+      function renderFeed() {
+        const query = document.getElementById('feed-search').value.trim().toLowerCase();
+        const container = document.getElementById('posts-container');
+
+        const filtered = state.posts.filter((p) => {
+          const displayText = getRenderedPostContent(p).toLowerCase();
+          const rawText = String(p.content || '').toLowerCase();
+          const matchesCat = activeCategory === 'all' || p.category === activeCategory;
+          const matchesQuery =
+            !query ||
+            displayText.includes(query) ||
+            rawText.includes(query) ||
+            String(p.author || '').toLowerCase().includes(query);
+          return matchesCat && matchesQuery;
+        });
+
+        if (!filtered.length) {
+          container.innerHTML = `<div class="card" style="text-align:center;color:var(--text-muted);">${t('no_posts_msg')}</div>`;
+          return;
+        }
+
+        container.innerHTML = '';
+        filtered.forEach((post) => {
+          const likedByList = normalizeLikedBy(post);
+          post.likedBy = likedByList;
+          const isLiked = likedByList.includes(state.userId);
+          const likesCount = likedByList.length;
+          const isMine = post.ownerId === state.userId;
+          const renderedContent = getRenderedPostContent(post);
+
+          const card = document.createElement('article');
+          card.className = 'post-card';
+
+          const initials = (post.author || 'V').trim().slice(0, 2).toUpperCase();
+          const commentsHtml = (post.comments || [])
+            .map((c) => {
+              const badge = c.verified ? `<span class="verified-badge">✓</span>` : '';
+              const userPart = c.username ? ` <span style="color:var(--text-muted);font-size:0.74rem;">(@${escapeHtml(c.username)})</span>` : '';
+              return `<div class="comment-item"><strong>${escapeHtml(c.author)}</strong>${userPart}${badge}: ${escapeHtml(c.text)}</div>`;
+            })
+            .join('');
+
+          card.innerHTML = `
+            <div class="post-header">
+              <div class="post-author-wrap">
+                <div class="mini-avatar">${escapeHtml(initials)}</div>
+                <div>
+                  <div style="font-weight:800;font-size:0.9rem;">${escapeHtml(post.author)}</div>
+                  <div style="font-size:0.75rem;color:var(--text-muted);">${escapeHtml(post.handle || '')}</div>
+                </div>
+              </div>
+              <span class="badge-tag">${escapeHtml(t('cat_' + post.category))}</span>
+            </div>
+            <div class="post-text">${escapeHtml(renderedContent)}</div>
+            ${post.image ? `<img src="${post.image}" class="post-img" alt="Post image" />` : ''}
+            <div class="post-actions">
+              <button type="button" class="action-btn ${isLiked ? 'liked' : ''}" data-like-id="${post.id}">
+                <span>♥</span>
+                <span>${t('like_label')}</span>
+                <span>(${likesCount})</span>
+              </button>
+              ${isMine ? `<button type="button" class="btn-danger-soft" data-delete-id="${post.id}">${escapeHtml(t('delete_btn'))}</button>` : ''}
+            </div>
+            <div class="comments-box">
+              ${commentsHtml}
+              <form class="comment-form" data-comment-id="${post.id}">
+                <input type="text" class="comment-input" placeholder="${escapeHtml(t('comment_placeholder'))}" required />
+                <button type="submit" class="btn-secondary">${escapeHtml(t('send_btn'))}</button>
+              </form>
+            </div>
+          `;
+
+          card.querySelector('[data-like-id]').addEventListener('click', () => {
+            const currentList = normalizeLikedBy(post);
+            const idx = currentList.indexOf(state.userId);
+            if (idx === -1) {
+              currentList.push(state.userId);
+            } else {
+              currentList.splice(idx, 1);
+            }
+            post.likedBy = Array.from(new Set(currentList));
+            post.likes = post.likedBy.length;
+            syncAllToCloud();
+            renderFeed();
+          });
+
+          const delBtn = card.querySelector('[data-delete-id]');
+          if (delBtn) {
+            delBtn.addEventListener('click', async () => {
+              state.posts = state.posts.filter((item) => item.id !== post.id);
+              try {
+                const shared = readSharedPosts().filter((item) => item.id !== post.id);
+                localStorage.setItem(SHARED_POSTS_KEY, JSON.stringify(shared));
+              } catch (_) {}
+              saveState();
+              renderProfile();
+              renderFeed();
+              renderHistory();
+              await pushCloudData(state.posts, cloudUsersMap);
+            });
+          }
+
+          card.querySelector('[data-comment-id]').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!state.authenticated || !state.username) {
+              showToast(t('comment_need_account'));
+              openAuthModal('register');
+              return;
+            }
+            const input = e.target.querySelector('input');
+            const val = input.value.replace(/\s+/g, ' ').trim();
+            if (!val) return;
+            post.comments = post.comments || [];
+            const commenterName = state.profile.name || state.username;
+            post.comments.push({
+              author: commenterName,
+              username: state.username,
+              verified: true,
+              text: val
+            });
+            input.value = '';
+            syncAllToCloud({ topicKey: 'comments', title: t('notif_new_comment'), body: `${commenterName} (@${state.username}): ${val}` });
+            renderFeed();
+            triggerNotification('comments', t('notif_new_comment'), `${commenterName} (@${state.username}): ${val}`);
+          });
+
+          container.appendChild(card);
+        });
+      }
+
+      function switchTab(tabName) {
+        activeTab = tabName;
+        document.querySelectorAll('.nav-tab').forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+        });
+        document.getElementById('tab-feed').classList.toggle('hidden', tabName !== 'feed');
+        document.getElementById('tab-scanner').classList.toggle('hidden', tabName !== 'scanner');
+        document.getElementById('tab-history').classList.toggle('hidden', tabName !== 'history');
+
+        if (tabName !== 'scanner') {
+          stopCamera();
+        }
+        if (tabName === 'history') {
+          renderHistory();
+        }
+      }
+
+      function detectCategoryFromLabels(labels) {
+        const joined = (labels || []).join(' ').toLowerCase();
+        const order = ['electronics', 'glass', 'plastic', 'paper', 'textile', 'plant_food', 'metal'];
+        for (const cat of order) {
+          const profile = ADVICE_PROFILES[cat];
+          if (profile && profile.keywords.some((kw) => joined.includes(kw))) {
+            return cat;
+          }
+        }
+        return 'general';
+      }
+
+      function buildAdviceForLabels(labels, detectedText) {
+        const matchedCat = detectCategoryFromLabels(labels);
+        const pack = ADVICE_PROFILES[matchedCat] || ADVICE_PROFILES.general;
+        const langPack = pack[state.lang] || pack.en;
+        const primaryItem = (labels && labels[0]) || detectedText || '';
+
+        const reuseText = primaryItem
+          ? `[${primaryItem}] — ${langPack.reuse}`
+          : langPack.reuse;
+        const recycleText = primaryItem
+          ? `[${primaryItem}] — ${langPack.recycle}`
+          : langPack.recycle;
+
+        return {
+          detected: detectedText,
+          reuse: reuseText,
+          recycle: recycleText
+        };
+      }
+
+      async function analyzeImage(dataUrl) {
+        if (!window.mobilenet) {
+          throw new Error('MobileNet not loaded');
+        }
+        if (!mobileNetModel) {
+          mobileNetModel = await window.mobilenet.load();
+        }
+        const imgEl = document.getElementById('scanner-preview-img');
+        const predictions = await mobileNetModel.classify(imgEl, 3);
+        const rawLabels = (predictions || []).map((p) => p.className);
+        const topConfidence = predictions && predictions[0] ? predictions[0].probability : 0;
+        const detectedText = (predictions || [])
+          .map((p) => `${p.className} (${Math.round(p.probability * 100)}%)`)
+          .join(' · ');
+
+        const advice = buildAdviceForLabels(rawLabels, detectedText || '—');
+        return {
+          rawLabels,
+          topConfidence,
+          detected: advice.detected,
+          analysis: advice
+        };
+      }
+
+      async function handleImageScan(dataUrl) {
+        stopCamera();
+        const compressed = await compressImageDataUrl(dataUrl);
+        document.getElementById('scanner-output').classList.remove('hidden');
+        document.getElementById('scanner-preview-img').src = compressed;
+        document.getElementById('scanner-analyzing').classList.remove('hidden');
+        document.getElementById('scanner-result').classList.add('hidden');
+        document.getElementById('scanner-low-conf-hint').classList.add('hidden');
+
+        try {
+          const result = await analyzeImage(compressed);
+          currentScan = {
+            img: compressed,
+            rawLabels: result.rawLabels,
+            topConfidence: result.topConfidence,
+            detected: result.detected,
+            analysis: result.analysis
+          };
+          document.getElementById('scanner-analyzing').classList.add('hidden');
+          renderScanResult(currentScan);
+
+          state.scans.unshift({
+            id: 'sc-' + Date.now(),
+            date: new Date().toLocaleDateString(),
+            detected: result.analysis.detected,
+            reuse: result.analysis.reuse,
+            recycle: result.analysis.recycle
+          });
+          saveState();
+          renderProfile();
+          await syncAllToCloud();
+        } catch (err) {
+          const fallback = buildAdviceForLabels([], err.message || '—');
+          currentScan = {
+            img: compressed,
+            rawLabels: [],
+            topConfidence: 0,
+            detected: fallback.detected,
+            analysis: fallback
+          };
+          document.getElementById('scanner-analyzing').classList.add('hidden');
+          renderScanResult(currentScan);
+        }
+      }
+
+      function renderScanResult(scanObj) {
+        document.getElementById('scanner-result').classList.remove('hidden');
+        const lowConf = typeof scanObj.topConfidence === 'number' && scanObj.topConfidence < 0.35;
+        document.getElementById('scanner-low-conf-hint').classList.toggle('hidden', !lowConf);
+        document.getElementById('result-detected').textContent = scanObj.analysis.detected;
+        document.getElementById('result-reuse').textContent = scanObj.analysis.reuse;
+        document.getElementById('result-recycle').textContent = scanObj.analysis.recycle;
+      }
+
+      async function startCamera() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showToast(t('toast_camera_error'));
+          return;
+        }
+        try {
+          cameraStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: 'environment' },
+            audio: false
+          });
+          const video = document.getElementById('camera-video');
+          video.srcObject = cameraStream;
+          document.getElementById('camera-panel').classList.remove('hidden');
+        } catch (_) {
+          showToast(t('toast_camera_error'));
+        }
+      }
+
+      function stopCamera() {
+        if (cameraStream) {
+          cameraStream.getTracks().forEach((tr) => tr.stop());
+          cameraStream = null;
+        }
+        document.getElementById('camera-panel').classList.add('hidden');
+      }
+
+      function captureFromCamera() {
+        const video = document.getElementById('camera-video');
+        const canvas = document.getElementById('camera-canvas');
+        if (!video.videoWidth || !video.videoHeight) return;
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+        handleImageScan(dataUrl);
+      }
+
+      function renderHistory() {
+        const list = document.getElementById('history-list');
+        document.querySelectorAll('.history-subtab').forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-subtab') === activeHistorySubtab);
+        });
+
+        if (activeHistorySubtab === 'scans') {
+          if (!state.scans.length) {
+            list.innerHTML = `<div style="color:var(--text-muted);font-size:0.88rem;">${t('no_history_msg')}</div>`;
+            return;
+          }
+          list.innerHTML = state.scans
+            .map(
+              (s) => `
+              <div class="history-item">
+                <div style="font-weight:800;font-size:0.9rem;">${escapeHtml(s.detected)}</div>
+                <div style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">${escapeHtml(s.reuse)}</div>
+                <div style="font-size:0.78rem;color:var(--accent);font-weight:700;margin-top:4px;">${escapeHtml(s.date)}</div>
+              </div>
+            `
+            )
+            .join('');
+        } else {
+          const mine = state.posts.filter((p) => p.ownerId === state.userId || p.handle === state.profile.handle);
+          if (!mine.length) {
+            list.innerHTML = `<div style="color:var(--text-muted);font-size:0.88rem;">${t('no_history_msg')}</div>`;
+            return;
+          }
+          list.innerHTML = mine
+            .map(
+              (p) => `
+              <div class="history-item">
+                <span class="badge-tag">${escapeHtml(t('cat_' + p.category))}</span>
+                <div style="margin-top:6px;font-size:0.88rem;">${escapeHtml(getRenderedPostContent(p))}</div>
+              </div>
+            `
+            )
+            .join('');
+        }
+      }
+
+      function setAuthModalMode(mode) {
+        authModalMode = mode;
+        document.getElementById('auth-mode-register-btn').classList.toggle('active', mode === 'register');
+        document.getElementById('auth-mode-login-btn').classList.toggle('active', mode === 'login');
+        document.getElementById('auth-displayname-group').classList.toggle('hidden', mode !== 'register');
+        document.getElementById('auth-submit-btn').textContent = mode === 'register' ? t('register_tab_btn') : t('login_tab_btn');
+        document.getElementById('auth-error-box').classList.add('hidden');
+      }
+
+      function openAuthModal(defaultMode = 'register') {
+        setAuthModalMode(defaultMode);
+        document.getElementById('auth-displayname-input').value = state.authenticated ? state.profile.name : '';
+        document.getElementById('auth-username-input').value = state.username || '';
+        document.getElementById('auth-password-input').value = '';
+        document.getElementById('auth-modal').classList.remove('hidden');
+      }
+
+      function setTutAuthMode(mode) {
+        tutAuthMode = mode;
+        document.getElementById('tut-mode-register').classList.toggle('active', mode === 'register');
+        document.getElementById('tut-mode-login').classList.toggle('active', mode === 'login');
+        document.getElementById('tut-name-group').classList.toggle('hidden', mode !== 'register');
+        document.getElementById('tut-auth-msg').classList.add('hidden');
+      }
+
+      function openTutorial(startIndex = 0, settingsOnly = false) {
+        tutorialIndex = startIndex;
+        tutorialSettingsOnly = settingsOnly;
+        tutorialAccountResolved = Boolean(state.authenticated && state.username);
+        setTutAuthMode('register');
+        document.getElementById('tut-displayname').value = state.authenticated ? state.profile.name : '';
+        document.getElementById('tut-username').value = state.username || '';
+        document.getElementById('tut-password').value = '';
+        renderNotifTopicChips();
+        renderTutorialStep();
+        document.getElementById('tutorial-modal').classList.remove('hidden');
+      }
+
+      function renderTutorialStep() {
+        const steps = TUTORIAL_STEPS[state.lang] || TUTORIAL_STEPS.en;
+        const isAccountStep = !tutorialSettingsOnly && tutorialIndex === 0;
+        const isNotifStep = tutorialSettingsOnly || tutorialIndex === steps.length - 1;
+        const step = tutorialSettingsOnly ? steps[steps.length - 1] : (steps[tutorialIndex] || steps[0]);
+
+        document.getElementById('tutorial-modal-title').textContent = tutorialSettingsOnly
+          ? t('notif_settings_title')
+          : t('tutorial_title');
+
+        document.getElementById('tutorial-step-content').innerHTML = `
+          <div style="font-weight:800;font-size:0.96rem;color:var(--accent);margin-bottom:6px;">${escapeHtml(step.title)}</div>
+          <div style="font-size:0.88rem;color:var(--text-muted);">${escapeHtml(step.text)}</div>
+        `;
+
+        document.getElementById('tutorial-account-box').classList.toggle('hidden', !isAccountStep);
+        document.getElementById('tutorial-notif-box').classList.toggle('hidden', !isNotifStep);
+        document.getElementById('tutorial-step-indicator').textContent = tutorialSettingsOnly
+          ? ''
+          : `${tutorialIndex + 1} / ${steps.length}`;
+        document.getElementById('tutorial-prev-btn').classList.toggle('hidden', tutorialSettingsOnly);
+        document.getElementById('tutorial-prev-btn').disabled = tutorialIndex === 0;
+        document.getElementById('tutorial-next-btn').textContent = isNotifStep ? t('done_btn') : t('next_btn');
+      }
+
+      async function finishTutorial() {
+        state.tutorialDone = true;
+        saveState();
+        document.getElementById('tutorial-modal').classList.add('hidden');
+        showToast(t('toast_notif_saved'));
+        await syncAllToCloud();
+      }
+
+      function bindEvents() {
+        document.getElementById('open-auth-modal-btn').addEventListener('click', () => openAuthModal('register'));
+        document.getElementById('close-auth-modal-btn').addEventListener('click', () => document.getElementById('auth-modal').classList.add('hidden'));
+        document.getElementById('cancel-auth-modal-btn').addEventListener('click', () => document.getElementById('auth-modal').classList.add('hidden'));
+        document.getElementById('auth-mode-register-btn').addEventListener('click', () => setAuthModalMode('register'));
+        document.getElementById('auth-mode-login-btn').addEventListener('click', () => setAuthModalMode('login'));
+
+        document.getElementById('account-auth-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const errBox = document.getElementById('auth-error-box');
+          errBox.classList.add('hidden');
+          const res = await registerOrLoginUser({
+            mode: authModalMode,
+            usernameInput: document.getElementById('auth-username-input').value,
+            passwordInput: document.getElementById('auth-password-input').value,
+            displayNameInput: document.getElementById('auth-displayname-input').value
+          });
+          if (!res.ok) {
+            errBox.textContent = res.error;
+            errBox.classList.remove('hidden');
+            return;
+          }
+          document.getElementById('auth-modal').classList.add('hidden');
+          showToast(t('account_ready_toast'));
+        });
+
+        document.getElementById('account-logout-btn').addEventListener('click', () => {
+          state.authenticated = false;
+          state.username = '';
+          state.passHash = '';
+          state.userId = getOrCreateDeviceUserId();
+          tutorialAccountResolved = false;
+          saveState();
+          renderProfile();
+          renderAccountStatusBox();
+          renderFeed();
+          renderHistory();
+        });
+
+        document.getElementById('tut-mode-register').addEventListener('click', () => setTutAuthMode('register'));
+        document.getElementById('tut-mode-login').addEventListener('click', () => setTutAuthMode('login'));
+        document.getElementById('tut-auth-save-btn').addEventListener('click', async () => {
+          const msgBox = document.getElementById('tut-auth-msg');
+          msgBox.classList.add('hidden');
+          const res = await registerOrLoginUser({
+            mode: tutAuthMode,
+            usernameInput: document.getElementById('tut-username').value,
+            passwordInput: document.getElementById('tut-password').value,
+            displayNameInput: document.getElementById('tut-displayname').value
+          });
+          if (!res.ok) {
+            msgBox.textContent = res.error;
+            msgBox.classList.remove('hidden');
+            return;
+          }
+          showToast(t('account_ready_toast'));
+          tutorialIndex = 1;
+          renderTutorialStep();
+        });
+
+        window.addEventListener('storage', (e) => {
+          if (e.key === SHARED_POSTS_KEY) {
+            state.posts = mergePosts(state.posts, readSharedPosts());
+            saveState();
+            renderProfile();
+            renderFeed();
+            renderHistory();
+            translateVisibleFeedPosts();
+          }
+        });
+
+        if (syncChannel) {
+          syncChannel.addEventListener('message', (event) => {
+            const data = event.data;
+            if (data && data.type === 'posts_updated' && Array.isArray(data.posts)) {
+              state.posts = mergePosts(state.posts, data.posts);
+              saveState();
+              renderProfile();
+              renderFeed();
+              renderHistory();
+              translateVisibleFeedPosts();
+              if (data.notifyMeta) {
+                triggerNotification(data.notifyMeta.topicKey, data.notifyMeta.title, data.notifyMeta.body);
+              }
+            }
+          });
+        }
+
+        document.getElementById('lang-select').addEventListener('change', (e) => {
+          state.lang = e.target.value;
+          saveState();
+          applyLanguage();
+        });
+
+        document.getElementById('notif-settings-btn').addEventListener('click', () => {
+          const steps = TUTORIAL_STEPS[state.lang] || TUTORIAL_STEPS.en;
+          openTutorial(steps.length - 1, true);
+        });
+
+        document.getElementById('notif-choice-yes').addEventListener('click', async () => {
+          state.notifications.enabled = true;
+          if (!state.notifications.topics.length) {
+            state.notifications.topics = [...NOTIF_TOPICS];
+          }
+          saveState();
+          renderNotifTopicChips();
+          await requestBrowserNotifPermissionIfNeeded();
+        });
+
+        document.getElementById('notif-choice-no').addEventListener('click', () => {
+          state.notifications.enabled = false;
+          saveState();
+          renderNotifTopicChips();
+        });
+
+        document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+          state.darkMode = !state.darkMode;
+          saveState();
+          applyTheme();
+        });
+
+        document.getElementById('tutorial-btn').addEventListener('click', () => openTutorial(0, false));
+
+        document.getElementById('tutorial-prev-btn').addEventListener('click', () => {
+          if (tutorialIndex > 0) {
+            tutorialIndex -= 1;
+            renderTutorialStep();
+          }
+        });
+
+        document.getElementById('tutorial-next-btn').addEventListener('click', () => {
+          const steps = TUTORIAL_STEPS[state.lang] || TUTORIAL_STEPS.en;
+          if (!tutorialSettingsOnly && tutorialIndex === 0 && !tutorialAccountResolved) {
+            const msgBox = document.getElementById('tut-auth-msg');
+            msgBox.textContent = t('must_choose_account_msg');
+            msgBox.classList.remove('hidden');
+            return;
+          }
+          if (!tutorialSettingsOnly && tutorialIndex < steps.length - 1) {
+            tutorialIndex += 1;
+            renderTutorialStep();
+          } else {
+            finishTutorial();
+          }
+        });
+
+        document.querySelectorAll('.nav-tab').forEach((btn) => {
+          btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+        });
+
+        document.getElementById('feed-search').addEventListener('input', renderFeed);
+
+        const postModal = document.getElementById('post-modal');
+        document.getElementById('open-post-modal-btn').addEventListener('click', () => {
+          newPostImageUrl = '';
+          document.getElementById('new-post-form').reset();
+          renderCategorySelect();
+          postModal.classList.remove('hidden');
+        });
+        document.getElementById('close-post-modal-btn').addEventListener('click', () => postModal.classList.add('hidden'));
+        document.getElementById('cancel-post-modal-btn').addEventListener('click', () => postModal.classList.add('hidden'));
+
+        document.getElementById('post-image-input').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = async () => {
+            newPostImageUrl = await compressImageDataUrl(reader.result);
+          };
+          reader.readAsDataURL(file);
+        });
+
+        document.getElementById('new-post-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const content = document.getElementById('post-content-input').value.trim();
+          const category = document.getElementById('post-category-select').value;
+          if (!content) return;
+
+          state.posts.unshift({
+            id: 'p-' + Date.now(),
+            ownerId: state.userId,
+            author: state.profile.name,
+            handle: state.profile.handle,
+            category,
+            content,
+            image: newPostImageUrl || '',
+            likes: 0,
+            likedBy: [],
+            comments: []
+          });
+          state.points += 10;
+          postModal.classList.add('hidden');
+          renderProfile();
+          renderFeed();
+          showToast(t('toast_post_added'));
+          triggerNotification(category, `${t('notif_new_post')} ${t('cat_' + category)}`, content);
+          await syncAllToCloud({ topicKey: category, title: `${t('notif_new_post')} ${t('cat_' + category)}`, body: content });
+        });
+
+        const profileModal = document.getElementById('profile-modal');
+        document.getElementById('edit-profile-btn').addEventListener('click', () => {
+          document.getElementById('input-profile-name').value = state.profile.name;
+          document.getElementById('input-profile-handle').value = state.profile.handle;
+          document.getElementById('input-profile-country').value = state.profile.country;
+          document.getElementById('input-profile-bio').value = state.profile.bio;
+          profileModal.classList.remove('hidden');
+        });
+        document.getElementById('close-profile-modal-btn').addEventListener('click', () => profileModal.classList.add('hidden'));
+        document.getElementById('cancel-profile-modal-btn').addEventListener('click', () => profileModal.classList.add('hidden'));
+
+        document.getElementById('profile-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const nameInput = document.getElementById('input-profile-name').value.replace(/\s+/g, ' ').trim();
+          state.profile = {
+            name: isValidDisplayName(nameInput) ? nameInput : state.profile.name,
+            handle: document.getElementById('input-profile-handle').value.trim() || state.profile.handle,
+            country: document.getElementById('input-profile-country').value.trim() || '🌍 Global',
+            bio: document.getElementById('input-profile-bio').value.trim()
+          };
+          saveState();
+          renderProfile();
+          renderAccountStatusBox();
+          renderFeed();
+          profileModal.classList.add('hidden');
+          showToast(t('toast_profile_saved'));
+          await syncAllToCloud();
+        });
+
+        document.getElementById('open-camera-btn').addEventListener('click', startCamera);
+        document.getElementById('stop-camera-btn').addEventListener('click', stopCamera);
+        document.getElementById('capture-photo-btn').addEventListener('click', captureFromCamera);
+
+        document.getElementById('scanner-file-input').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => handleImageScan(reader.result);
+          reader.readAsDataURL(file);
+        });
+
+        document.getElementById('reset-scanner-btn').addEventListener('click', () => {
+          currentScan = null;
+          document.getElementById('scanner-file-input').value = '';
+          document.getElementById('scanner-output').classList.add('hidden');
+          document.getElementById('scanner-result').classList.add('hidden');
+        });
+
+        document.getElementById('share-scan-btn').addEventListener('click', async () => {
+          if (!currentScan || !currentScan.analysis) return;
+          const summary = [
+            currentScan.analysis.detected,
+            currentScan.analysis.reuse,
+            currentScan.analysis.recycle
+          ]
+            .filter(Boolean)
+            .join('\n\n');
+
+          state.posts.unshift({
+            id: 'p-' + Date.now(),
+            ownerId: state.userId,
+            author: state.profile.name,
+            handle: state.profile.handle,
+            category: 'recycling',
+            content: summary,
+            image: currentScan.img,
+            likes: 0,
+            likedBy: [],
+            comments: []
+          });
+          state.points += 15;
+          renderProfile();
+          renderFeed();
+          showToast(t('toast_scan_shared'));
+          triggerNotification('recycling', `${t('notif_new_post')} ${t('cat_recycling')}`, summary);
+          switchTab('feed');
+          await syncAllToCloud({ topicKey: 'recycling', title: `${t('notif_new_post')} ${t('cat_recycling')}`, body: summary });
+        });
+
+        document.querySelectorAll('.history-subtab').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeHistorySubtab = btn.getAttribute('data-subtab');
+            renderHistory();
+          });
+        });
+      }
+
+      applyTheme();
+      bindEvents();
+      applyLanguage();
+      refreshFromCloudLoop();
+      setInterval(refreshFromCloudLoop, 2000);
+
+      if (!state.tutorialDone) {
+        openTutorial(0, false);
+      }
+    })();
+  </script>
+</body>
+</html>
