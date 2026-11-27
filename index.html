@@ -1033,7 +1033,6 @@
       </div>
       <div id="tutorial-step-content" style="margin-bottom: 12px;"></div>
 
-      <!-- Step 1: Account inside Tutorial -->
       <div id="tutorial-account-box" class="auth-box-inline hidden">
         <div class="choice-row">
           <button type="button" id="tut-mode-register" class="choice-btn active" data-i18n="register_tab_btn">Create Account</button>
@@ -1059,7 +1058,6 @@
         </div>
       </div>
 
-      <!-- Last Step Notifications -->
       <div id="tutorial-notif-box" class="field-group hidden">
         <div class="field-label" data-i18n="notif_question_label">Do you want notifications?</div>
         <div class="choice-row">
@@ -1542,6 +1540,29 @@
       };
 
       const ADVICE_PROFILES = {
+        footwear: {
+          keywords: ['shoe', 'sneaker', 'running shoe', 'boot', 'sandal', 'loafer', 'clog', 'slipper', 'footwear', 'sole', 'lace', 'كوتشي', 'حذاء'],
+          ar: {
+            reuse: 'إذا كان الحذاء سليماً أو يحتاج تنظيفاً فقط، يمكن التبرع به أو استخدامه كحذاء للعمل المنزلي أو الحديقة أو تخزين الأدوات الصغيرة.',
+            recycle: 'افصل الأربطة إن أمكن، وسلمه إلى حاويات تجميع الأحذية والمنسوجات أو برامج إعادة تدوير المطاط والأحذية الرياضية لتحويل النعال والأقمشة لمواد جديدة.'
+          },
+          en: {
+            reuse: 'If still wearable or cleanable, donate it, keep it as a dedicated yard/chore shoe, or use it for light utility storage.',
+            recycle: 'Remove laces if helpful and drop off at footwear or textile recycling bins so rubber soles and fabrics can be processed.'
+          },
+          fr: {
+            reuse: 'S’il est encore utilisable après nettoyage, donnez-le ou gardez-le pour le jardinage et le bricolage.',
+            recycle: 'Déposez-le dans une borne de collecte chaussures/textiles pour valoriser semelles et matières.'
+          },
+          es: {
+            reuse: 'Si aún está en buen estado tras limpiarlo, dónalo o consérvalo para tareas del hogar o jardinería.',
+            recycle: 'Llévalo a puntos de recogida de calzado o ropa para reciclar suela y tejidos.'
+          },
+          de: {
+            reuse: 'Nach dem Reinigen bei gutem Zustand spenden oder als Garten-/Arbeitsschuh weiterverwenden.',
+            recycle: 'Über Schuh- bzw. Textilsammelstellen abgeben, damit Sohlen und Stoffe verwertet werden können.'
+          }
+        },
         plastic: {
           keywords: ['bottle', 'cup', 'bag', 'jug', 'bucket', 'container', 'plastic', 'wrapper', 'canister', 'pitcher', 'straw'],
           ar: {
@@ -1566,7 +1587,7 @@
           }
         },
         glass: {
-          keywords: ['glass', 'jar', 'wine', 'beer', 'goblet', 'vase', 'bottle'],
+          keywords: ['glass', 'jar', 'wine', 'beer', 'goblet', 'vase'],
           ar: {
             reuse: 'استخدمها كبرطمان لحفظ البقوليات أو التوابل أو مزهرية أو كوب للشرب بعد تعقيمها.',
             recycle: 'اشطفها جيداً وأزل الأغطية غير الزجاجية، ثم ضعها في حاوية تدوير الزجاج دون كسرها في أكياس ورقية.'
@@ -1612,7 +1633,7 @@
           }
         },
         electronics: {
-          keywords: ['laptop', 'computer', 'phone', 'cellphone', 'monitor', 'keyboard', 'mouse', 'camera', 'television', 'screen', 'remote', 'charger', 'cable', 'speaker', 'watch'],
+          keywords: ['laptop', 'computer', 'phone', 'cellphone', 'monitor', 'keyboard', 'mouse', 'camera', 'television', 'screen', 'remote', 'charger', 'cable', 'speaker', 'watch', 'ipod'],
           ar: {
             reuse: 'إذا كان يعمل، أعد توظيفه كجهاز عرض أو شاشة إضافية أو تبرع به لمدرسة أو مركز تعليمي بعد مسح البيانات.',
             recycle: 'لا ترمه في النفايات المنزلية؛ سلمه إلى مركز تجميع النفايات الإلكترونية (E-waste) لفصل المعادن والبطاريات بأمان.'
@@ -1635,7 +1656,7 @@
           }
         },
         textile: {
-          keywords: ['shirt', 'jersey', 'sweater', 'coat', 'jacket', 'jeans', 'trouser', 'dress', 'shoe', 'sneaker', 'boot', 'hat', 'sock', 'glove', 'bag', 'backpack', 'towel', 'curtain'],
+          keywords: ['shirt', 'jersey', 'sweater', 'coat', 'jacket', 'jeans', 'trouser', 'dress', 'hat', 'sock', 'glove', 'bag', 'backpack', 'towel', 'curtain'],
           ar: {
             reuse: 'حوّل الأقمشة السليمة إلى فوط تنظيف منزلية أو أكياس قماشية للتسوق أو وسائد صغيرة بعد غسلها.',
             recycle: 'أعد التدوير عبر صناديق جمع الملابس والمنسوجات لإنتاج ألياف عزل أو خامات نسيجية جديدة.'
@@ -1706,23 +1727,23 @@
         general: {
           ar: {
             reuse: 'افحص حالة العنصر: إذا كان سليماً فأعد استخدامه في غرض مشابه أو تبرع به، أو فكّه للاستفادة من أجزائه السليمة.',
-            recycle: 'صنّف الخامة الظاهرة في العنصر (بلاستيك، زجاج، معدن، ورق، قماش، أو إلكترونيات) واتبع تعليمات الفرز المحلية.'
+            recycle: 'صنّف الخامة الظاهرة في العنصر (بلاستيك، زجاج، معدن، ورق، قماش، أحذية، أو إلكترونيات) واتبع تعليمات الفرز المحلية.'
           },
           en: {
             reuse: 'Check its condition: reuse it for a practical task, donate if usable, or salvage intact parts.',
-            recycle: 'Identify its main material (plastic, glass, metal, paper, fabric, or electronics) and follow local sorting rules.'
+            recycle: 'Identify its main material (plastic, glass, metal, paper, fabric, footwear, or electronics) and follow local sorting rules.'
           },
           fr: {
             reuse: 'Vérifiez son état : réutilisez-le, donnez-le s’il est fonctionnel ou récupérez ses pièces utiles.',
-            recycle: 'Identifiez la matière principale (plastique, verre, métal, papier, textile, électronique) et triez selon les consignes locales.'
+            recycle: 'Identifiez la matière principale (plastique, verre, métal, papier, textile, chaussures ou électronique) et triez selon les consignes locales.'
           },
           es: {
             reuse: 'Revisa su estado: reutilízalo, dónalo si está en buen estado o aprovecha piezas útiles.',
-            recycle: 'Identifica su material principal (plástico, vidrio, metal, papel, textil o electrónica) y sepáralo para reciclar.'
+            recycle: 'Identifica su material principal (plástico, vidrio, metal, papel, textil, calzado o electrónica) y sepáralo para reciclar.'
           },
           de: {
             reuse: 'Zustand prüfen: weiterverwenden, bei gutem Zustand spenden oder intakte Teile ausbauen.',
-            recycle: 'Hauptmaterial bestimmen (Kunststoff, Glas, Metall, Papier, Textil oder Elektronik) und passend trennen.'
+            recycle: 'Hauptmaterial bestimmen (Kunststoff, Glas, Metall, Papier, Textil, Schuhe oder Elektronik) und passend trennen.'
           }
         }
       };
@@ -1811,7 +1832,7 @@
             }
           }
         }
-        if (updatedAny && state.lang === currentLang) {
+        if (updatedAny && state.lang === currentLang && !isUserInteractingWithFeed()) {
           renderFeed();
           renderHistory();
         }
@@ -1974,7 +1995,7 @@
         });
       }
 
-      function compressImageDataUrl(dataUrl, maxWidth = 720, quality = 0.72) {
+      function compressImageDataUrl(dataUrl, maxWidth = 512, quality = 0.78) {
         return new Promise((resolve) => {
           if (!dataUrl || !dataUrl.startsWith('data:image')) {
             resolve(dataUrl || '');
@@ -1982,10 +2003,10 @@
           }
           const img = new Image();
           img.onload = () => {
-            const scale = Math.min(1, maxWidth / (img.width || maxWidth));
+            const scale = Math.min(1, maxWidth / Math.max(img.width || maxWidth, img.height || maxWidth));
             const canvas = document.createElement('canvas');
-            canvas.width = Math.round((img.width || maxWidth) * scale);
-            canvas.height = Math.round((img.height || maxWidth) * scale);
+            canvas.width = Math.max(1, Math.round((img.width || maxWidth) * scale));
+            canvas.height = Math.max(1, Math.round((img.height || maxWidth) * scale));
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
             resolve(canvas.toDataURL('image/jpeg', quality));
@@ -2048,7 +2069,22 @@
       let newPostImageUrl = '';
       let mobileNetModel = null;
       let isSyncingCloud = false;
+      let lastScrollAt = 0;
       const syncChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel(CHANNEL_NAME) : null;
+
+      window.addEventListener('scroll', () => {
+        lastScrollAt = Date.now();
+      }, { passive: true });
+
+      function isUserInteractingWithFeed() {
+        const activeTag = document.activeElement ? document.activeElement.tagName : '';
+        const typingInComment =
+          document.activeElement &&
+          document.activeElement.classList &&
+          document.activeElement.classList.contains('comment-input');
+        const recentlyScrolled = Date.now() - lastScrollAt < 1800;
+        return Boolean(typingInComment || recentlyScrolled || (activeTag === 'TEXTAREA'));
+      }
 
       function buildCurrentUserRecord() {
         return {
@@ -2084,7 +2120,7 @@
       async function syncAllToCloud(notifyMeta) {
         state._updatedAt = Date.now();
         const remoteData = await pullCloudData();
-        const remotePosts = remoteData ? remoteData.posts : [];
+        const remotePosts = remoteData && Array.isArray(remoteData.posts) && remoteData.posts.length ? remoteData.posts : [];
         cloudUsersMap = remoteData && remoteData.users ? { ...remoteData.users } : {};
 
         const merged = mergePosts(state.posts, mergePosts(readSharedPosts(), remotePosts));
@@ -2097,8 +2133,10 @@
         } catch (_) {}
         saveState();
         renderProfile();
-        renderFeed();
-        renderHistory();
+        if (!isUserInteractingWithFeed()) {
+          renderFeed();
+          renderHistory();
+        }
         translateVisibleFeedPosts();
 
         await pushCloudData(merged, cloudUsersMap);
@@ -2119,8 +2157,14 @@
           cloudUsersMap = remoteData.users || {};
           applyRemoteUserRecordIfExists(cloudUsersMap);
 
+          // لا تستبدل منشوراتك الحالية إذا رجّع السيرفر مصفوفة فارغة أثناء وجود منشورات محلية
+          const remotePosts = Array.isArray(remoteData.posts) ? remoteData.posts : [];
+          if (!remotePosts.length && state.posts.length > 0) {
+            return;
+          }
+
           const prevIds = new Set(state.posts.map((p) => p.id));
-          const merged = mergePosts(state.posts, remoteData.posts || []);
+          const merged = mergePosts(state.posts, remotePosts);
           const added = merged.filter((p) => !prevIds.has(p.id));
           const changed = JSON.stringify(merged) !== JSON.stringify(state.posts);
           if (changed || added.length) {
@@ -2130,8 +2174,10 @@
             } catch (_) {}
             saveState();
             renderProfile();
-            renderFeed();
-            renderHistory();
+            if (!isUserInteractingWithFeed()) {
+              renderFeed();
+              renderHistory();
+            }
             translateVisibleFeedPosts();
             if (added.length) {
               const latest = added[0];
@@ -2546,10 +2592,10 @@
 
       function detectCategoryFromLabels(labels) {
         const joined = (labels || []).join(' ').toLowerCase();
-        const order = ['electronics', 'glass', 'plastic', 'paper', 'textile', 'plant_food', 'metal'];
+        const order = ['footwear', 'electronics', 'glass', 'plastic', 'paper', 'textile', 'plant_food', 'metal'];
         for (const cat of order) {
           const profile = ADVICE_PROFILES[cat];
-          if (profile && profile.keywords.some((kw) => joined.includes(kw))) {
+          if (profile && profile.keywords.some((kw) => joined.includes(kw.toLowerCase()))) {
             return cat;
           }
         }
@@ -2576,25 +2622,66 @@
         };
       }
 
+      async function tryQuickVisionHint(dataUrl) {
+        if (!navigator.onLine) return null;
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), 3800) : null;
+        try {
+          const res = await fetch('https://text.pollinations.ai/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: controller ? controller.signal : undefined,
+            body: JSON.stringify({
+              messages: [
+                {
+                  role: 'user',
+                  content: [
+                    {
+                      type: 'text',
+                      text: 'Identify the main physical object in this photo in 1 to 3 short English words only (example: running shoe, plastic bottle, glass jar, laptop). Do not add punctuation or extra words.'
+                    },
+                    { type: 'image_url', image_url: { url: dataUrl } }
+                  ]
+                }
+              ],
+              model: 'openai',
+              max_tokens: 15
+            })
+          });
+          if (!res.ok) return null;
+          const raw = (await res.text() || '').replace(/[`"'.\n]/g, '').trim();
+          if (!raw || raw.length > 45 || /sorry|cannot|error|unable/i.test(raw)) return null;
+          return raw;
+        } catch (_) {
+          return null;
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
+      }
+
       async function analyzeImage(dataUrl) {
-        if (!window.mobilenet) {
-          throw new Error('MobileNet not loaded');
-        }
-        if (!mobileNetModel) {
-          mobileNetModel = await window.mobilenet.load();
-        }
         const imgEl = document.getElementById('scanner-preview-img');
-        const predictions = await mobileNetModel.classify(imgEl, 3);
+        let predictions = [];
+        if (window.mobilenet) {
+          if (!mobileNetModel) {
+            mobileNetModel = await window.mobilenet.load({ version: 2, alpha: 1.0 });
+          }
+          predictions = await mobileNetModel.classify(imgEl, 3);
+        }
+
         const rawLabels = (predictions || []).map((p) => p.className);
         const topConfidence = predictions && predictions[0] ? predictions[0].probability : 0;
-        const detectedText = (predictions || [])
-          .map((p) => `${p.className} (${Math.round(p.probability * 100)}%)`)
-          .join(' · ');
+        const visionHint = await tryQuickVisionHint(dataUrl);
 
-        const advice = buildAdviceForLabels(rawLabels, detectedText || '—');
+        const combinedLabels = visionHint ? [visionHint, ...rawLabels] : rawLabels;
+        const detectedText = visionHint
+          ? `${visionHint}${rawLabels.length ? ` · ${rawLabels.slice(0, 2).map((l, i) => `${l} (${Math.round((predictions[i]?.probability || 0) * 100)}%)`).join(' · ')}` : ''}`
+          : (predictions || []).map((p) => `${p.className} (${Math.round(p.probability * 100)}%)`).join(' · ') || '—';
+
+        const advice = buildAdviceForLabels(combinedLabels, detectedText);
         return {
-          rawLabels,
-          topConfidence,
+          rawLabels: combinedLabels,
+          topConfidence: visionHint ? Math.max(topConfidence, 0.85) : topConfidence,
           detected: advice.detected,
           analysis: advice
         };
@@ -2602,12 +2689,19 @@
 
       async function handleImageScan(dataUrl) {
         stopCamera();
-        const compressed = await compressImageDataUrl(dataUrl);
+        const compressed = await compressImageDataUrl(dataUrl, 512, 0.78);
         document.getElementById('scanner-output').classList.remove('hidden');
-        document.getElementById('scanner-preview-img').src = compressed;
         document.getElementById('scanner-analyzing').classList.remove('hidden');
         document.getElementById('scanner-result').classList.add('hidden');
         document.getElementById('scanner-low-conf-hint').classList.add('hidden');
+
+        const previewEl = document.getElementById('scanner-preview-img');
+        await new Promise((resolve) => {
+          previewEl.onload = resolve;
+          previewEl.onerror = resolve;
+          previewEl.src = compressed;
+          if (previewEl.complete) resolve();
+        });
 
         try {
           const result = await analyzeImage(compressed);
@@ -2869,8 +2963,10 @@
             state.posts = mergePosts(state.posts, readSharedPosts());
             saveState();
             renderProfile();
-            renderFeed();
-            renderHistory();
+            if (!isUserInteractingWithFeed()) {
+              renderFeed();
+              renderHistory();
+            }
             translateVisibleFeedPosts();
           }
         });
@@ -2882,8 +2978,10 @@
               state.posts = mergePosts(state.posts, data.posts);
               saveState();
               renderProfile();
-              renderFeed();
-              renderHistory();
+              if (!isUserInteractingWithFeed()) {
+                renderFeed();
+                renderHistory();
+              }
               translateVisibleFeedPosts();
               if (data.notifyMeta) {
                 triggerNotification(data.notifyMeta.topicKey, data.notifyMeta.title, data.notifyMeta.body);
@@ -2971,7 +3069,7 @@
           if (!file) return;
           const reader = new FileReader();
           reader.onload = async () => {
-            newPostImageUrl = await compressImageDataUrl(reader.result);
+            newPostImageUrl = await compressImageDataUrl(reader.result, 720, 0.72);
           };
           reader.readAsDataURL(file);
         });
@@ -3094,7 +3192,7 @@
       bindEvents();
       applyLanguage();
       refreshFromCloudLoop();
-      setInterval(refreshFromCloudLoop, 2000);
+      setInterval(refreshFromCloudLoop, 4500);
 
       if (!state.tutorialDone) {
         openTutorial(0, false);
