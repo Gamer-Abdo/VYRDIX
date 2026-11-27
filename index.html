@@ -1541,6 +1541,29 @@
       };
 
       const ADVICE_PROFILES = {
+        snack_foil: {
+          keywords: ['chip', 'crisps', 'snack', 'packet', 'pouch', 'foil', 'wrapper', 'potato chip', 'شيبسي', 'كيس'],
+          ar: {
+            reuse: 'بعد غسل الكيس من الداخل وتجفيفه جيداً، يمكن استخدامه ككيس صغير لحفظ أغراض جافة أو أدوات صغيرة أو كطبقة عازلة خفيفة.',
+            recycle: 'أكياس الشيبسي غالباً تكون متعددة الطبقات (بلاستيك وطبقة معدنية)، لذلك افحص تعليمات الفرز المحلية: بعض المراكز تقبلها مع البلاستيك النظيف والجاف وبعضها يخصص لها مسار تغليف مرن أو نفايات غير قابلة للتدوير المنزلي.'
+          },
+          en: {
+            reuse: 'After washing the inside and drying it thoroughly, reuse it as a small pouch for dry items, small parts, or light protective padding.',
+            recycle: 'Snack pouches are often multi-layer (plastic and metallic film), so check local sorting rules: some facilities accept clean dry wrappers while others require specific flexible-film or non-recyclable waste handling.'
+          },
+          fr: {
+            reuse: 'Après lavage intérieur et séchage complet, réutilisez-le comme petite pochette pour petits objets secs ou protection légère.',
+            recycle: 'Les paquets de chips sont souvent multicouches : vérifiez les consignes locales de tri pour les emballages souples propres.'
+          },
+          es: {
+            reuse: 'Tras lavarlo por dentro y secarlo bien, úsalo como bolsita para piezas pequeñas o protección ligera.',
+            recycle: 'Las bolsas de snacks suelen ser multicapa; revisa las normas locales para envases flexibles limpios.'
+          },
+          de: {
+            reuse: 'Nach gründlichem Ausspülen und Trocknen als kleinen Beutel für Kleinteile oder als leichte Polsterung nutzen.',
+            recycle: 'Snackbeutel sind oft mehrschichtig; bitte lokale Vorgaben für saubere Folienverpackungen bzw. Restmüll prüfen.'
+          }
+        },
         footwear: {
           keywords: ['shoe', 'sneaker', 'running shoe', 'boot', 'sandal', 'loafer', 'clog', 'slipper', 'footwear', 'sole', 'lace', 'كوتشي', 'حذاء'],
           ar: {
@@ -1748,6 +1771,8 @@
           }
         }
       };
+
+      const BLOCKED_WEAK_LABELS = ['nipple', 'pacifier', 'brassiere', 'bikini', 'maillot'];
 
       const TUTORIAL_STEPS = {
         ar: [
@@ -2290,7 +2315,11 @@
         translateVisibleFeedPosts();
 
         if (currentScan) {
-          const rebuilt = buildAdviceForLabels(currentScan.rawLabels || [], currentScan.detected);
+          const rebuilt = buildAdviceForLabels(
+            currentScan.rawLabels || [],
+            currentScan.detected,
+            Boolean(currentScan.hasConfidentResult)
+          );
           currentScan.analysis = { ...rebuilt, detected: currentScan.detected };
           renderScanResult(currentScan);
         }
@@ -2609,7 +2638,7 @@
 
       function detectCategoryFromLabels(labels) {
         const joined = (labels || []).join(' ').toLowerCase();
-        const order = ['footwear', 'electronics', 'glass', 'plastic', 'paper', 'textile', 'plant_food', 'metal'];
+        const order = ['snack_foil', 'footwear', 'electronics', 'glass', 'plastic', 'paper', 'textile', 'plant_food', 'metal'];
         for (const cat of order) {
           const profile = ADVICE_PROFILES[cat];
           if (profile && profile.keywords.some((kw) => joined.includes(kw.toLowerCase()))) {
@@ -2619,11 +2648,11 @@
         return 'general';
       }
 
-      function buildAdviceForLabels(labels, detectedText) {
+      function buildAdviceForLabels(labels, detectedText, showItemTag = true) {
         const matchedCat = detectCategoryFromLabels(labels);
         const pack = ADVICE_PROFILES[matchedCat] || ADVICE_PROFILES.general;
         const langPack = pack[state.lang] || pack.en;
-        const primaryItem = (labels && labels[0]) || '';
+        const primaryItem = showItemTag ? ((labels && labels[0]) || '') : '';
 
         const reuseText = primaryItem
           ? `[${primaryItem}] — ${langPack.reuse}`
@@ -2642,7 +2671,7 @@
       async function tryQuickVisionHint(dataUrl) {
         if (!navigator.onLine) return null;
         const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timer = controller ? setTimeout(() => controller.abort(), 2400) : null;
+        const timer = controller ? setTimeout(() => controller.abort(), 3200) : null;
         try {
           const res = await fetch('https://text.pollinations.ai/', {
             method: 'POST',
@@ -2655,7 +2684,7 @@
                   content: [
                     {
                       type: 'text',
-                      text: 'Identify the main physical object in this photo in 1 to 3 short English words only (example: running shoe, plastic bottle, glass jar, laptop). Do not add punctuation or extra words.'
+                      text: 'Identify the main object in 1 to 3 words only (example: chip bag, running shoe, plastic bottle, glass jar, laptop). Output only the object name.'
                     },
                     { type: 'image_url', image_url: { url: dataUrl } }
                   ]
@@ -2667,7 +2696,9 @@
           });
           if (!res.ok) return null;
           const raw = (await res.text() || '').replace(/[`"'.\n]/g, '').trim();
-          if (!raw || raw.length > 45 || /sorry|cannot|error|unable/i.test(raw)) return null;
+          const lower = raw.toLowerCase();
+          if (!raw || raw.length > 45 || /sorry|cannot|error|unable|ai/i.test(raw)) return null;
+          if (BLOCKED_WEAK_LABELS.some((b) => lower.includes(b))) return null;
           return raw;
         } catch (_) {
           return null;
@@ -2685,26 +2716,35 @@
         });
 
         const [visionHint, predictions] = await Promise.all([hintPromise, modelPromise]);
-        const validPreds = (predictions || []).filter((p) => (p.probability || 0) >= 0.22);
-        const rawLabels = validPreds.map((p) => p.className);
-        const topConfidence = validPreds[0] ? validPreds[0].probability : 0;
+        const filteredPreds = (predictions || []).filter((p) => {
+          const prob = p.probability || 0;
+          const nameLower = String(p.className || '').toLowerCase();
+          const isBlockedWeak = BLOCKED_WEAK_LABELS.some((b) => nameLower.includes(b)) && prob < 0.65;
+          return prob >= 0.40 && !isBlockedWeak;
+        });
+
+        const rawLabels = filteredPreds.map((p) => p.className);
+        const topConfidence = filteredPreds[0] ? filteredPreds[0].probability : 0;
 
         const combinedLabels = visionHint ? [visionHint, ...rawLabels] : rawLabels;
+        const hasConfidentResult = Boolean(visionHint) || filteredPreds.length > 0;
+
         let detectedText = '—';
         if (visionHint) {
           detectedText = visionHint;
-        } else if (validPreds.length) {
-          detectedText = validPreds.map((p) => `${p.className} (${Math.round(p.probability * 100)}%)`).join(' · ');
+        } else if (filteredPreds.length) {
+          detectedText = filteredPreds.map((p) => `${p.className} (${Math.round(p.probability * 100)}%)`).join(' · ');
         } else if (state.lang === 'ar') {
-          detectedText = 'عنصر غير واضح بما يكفي لتحديد نوعه بدقة';
+          detectedText = 'لم يتم التأكد من نوع العنصر بدقة (ثقة منخفضة أو انعكاس/تغليف)';
         } else {
-          detectedText = 'Object not clear enough for confident classification';
+          detectedText = 'Item could not be identified confidently (low confidence or glare/packaging)';
         }
 
-        const advice = buildAdviceForLabels(combinedLabels, detectedText);
+        const advice = buildAdviceForLabels(combinedLabels, detectedText, hasConfidentResult);
         return {
           rawLabels: combinedLabels,
           topConfidence: visionHint ? Math.max(topConfidence, 0.85) : topConfidence,
+          hasConfidentResult,
           detected: advice.detected,
           analysis: advice
         };
@@ -2732,6 +2772,7 @@
             img: compressed,
             rawLabels: result.rawLabels,
             topConfidence: result.topConfidence,
+            hasConfidentResult: result.hasConfidentResult,
             detected: result.detected,
             analysis: result.analysis
           };
@@ -2749,11 +2790,12 @@
           renderProfile();
           await syncAllToCloud();
         } catch (err) {
-          const fallback = buildAdviceForLabels([], err.message || '—');
+          const fallback = buildAdviceForLabels([], err.message || '—', false);
           currentScan = {
             img: compressed,
             rawLabels: [],
             topConfidence: 0,
+            hasConfidentResult: false,
             detected: fallback.detected,
             analysis: fallback
           };
@@ -2764,7 +2806,7 @@
 
       function renderScanResult(scanObj) {
         document.getElementById('scanner-result').classList.remove('hidden');
-        const lowConf = typeof scanObj.topConfidence === 'number' && scanObj.topConfidence < 0.35;
+        const lowConf = typeof scanObj.topConfidence === 'number' && scanObj.topConfidence < 0.40;
         document.getElementById('scanner-low-conf-hint').classList.toggle('hidden', !lowConf);
         document.getElementById('result-detected').textContent = scanObj.analysis.detected;
         document.getElementById('result-reuse').textContent = scanObj.analysis.reuse;
