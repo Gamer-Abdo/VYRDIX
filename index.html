@@ -9,7 +9,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VYRDIX — Global AI Sustainability &amp; Upcycling Network</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
-  <link rel="manifest" href="manifest.json" />
   <style>
     :root {
       --bg-page: #f3f8f5;
@@ -927,7 +926,6 @@
     </main>
   </div>
 
-  <!-- Modal: Account Sign In / Register -->
   <div id="auth-modal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-head">
@@ -966,7 +964,6 @@
     </div>
   </div>
 
-  <!-- Modal: Post New Advice -->
   <div id="post-modal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-head">
@@ -994,7 +991,6 @@
     </div>
   </div>
 
-  <!-- Modal: Edit Profile -->
   <div id="profile-modal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-head">
@@ -1026,7 +1022,6 @@
     </div>
   </div>
 
-  <!-- Modal: Interactive Onboarding Tutorial -->
   <div id="tutorial-modal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-head">
@@ -2042,22 +2037,48 @@
         });
       }
 
+      let cloudCooldownUntil = 0;
+
+      function isCloudInCooldown() {
+        return !navigator.onLine || Date.now() < cloudCooldownUntil;
+      }
+
+      function tripCloudCooldown(ms = 30000) {
+        cloudCooldownUntil = Date.now() + ms;
+      }
+
       async function pullCloudData() {
+        if (isCloudInCooldown()) return null;
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), 3500) : null;
         try {
-          const res = await fetch(CLOUD_BIN_URL, { cache: 'no-store' });
-          if (!res.ok) return null;
+          const res = await fetch(CLOUD_BIN_URL, {
+            cache: 'no-store',
+            signal: controller ? controller.signal : undefined
+          });
+          if (!res.ok) {
+            tripCloudCooldown(30000);
+            return null;
+          }
           const data = await res.json();
+          cloudCooldownUntil = 0;
           if (!data || typeof data !== 'object') return { posts: [], users: {} };
           return {
             posts: Array.isArray(data.posts) ? data.posts : [],
             users: data.users && typeof data.users === 'object' ? data.users : {}
           };
         } catch (_) {
+          tripCloudCooldown(30000);
           return null;
+        } finally {
+          if (timer) clearTimeout(timer);
         }
       }
 
       async function pushCloudData(postsArray, usersMap) {
+        if (isCloudInCooldown()) return;
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), 3500) : null;
         try {
           const payload = JSON.stringify({
             posts: postsArray || [],
@@ -2066,16 +2087,19 @@
           const res = await fetch(CLOUD_BIN_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: payload
+            body: payload,
+            signal: controller ? controller.signal : undefined
           });
           if (!res.ok) {
-            await fetch(CLOUD_BIN_URL, {
-              method: 'PUT',
-              headers: { 'Content-Type': 'application/json' },
-              body: payload
-            });
+            tripCloudCooldown(30000);
+          } else {
+            cloudCooldownUntil = 0;
           }
-        } catch (_) {}
+        } catch (_) {
+          tripCloudCooldown(30000);
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
       }
 
       let state = loadState();
@@ -2160,13 +2184,8 @@
 
       async function syncAllToCloud(notifyMeta) {
         state._updatedAt = Date.now();
-        const remoteData = await pullCloudData();
-        const remotePosts = remoteData && Array.isArray(remoteData.posts) && remoteData.posts.length ? remoteData.posts : [];
-        cloudUsersMap = remoteData && remoteData.users ? { ...remoteData.users } : {};
-
-        const merged = mergePosts(state.posts, mergePosts(readSharedPosts(), remotePosts));
+        const merged = mergePosts(state.posts, readSharedPosts());
         state.posts = merged;
-        applyRemoteUserRecordIfExists(cloudUsersMap);
         cloudUsersMap[state.userId] = buildCurrentUserRecord();
 
         try {
@@ -2180,17 +2199,28 @@
         }
         translateVisibleFeedPosts();
 
-        await pushCloudData(merged, cloudUsersMap);
-
         if (syncChannel) {
           try {
             syncChannel.postMessage({ type: 'posts_updated', posts: merged, notifyMeta: notifyMeta || null });
           } catch (_) {}
         }
+
+        const remoteData = await pullCloudData();
+        if (remoteData) {
+          const remotePosts = Array.isArray(remoteData.posts) ? remoteData.posts : [];
+          cloudUsersMap = { ...(remoteData.users || {}), [state.userId]: buildCurrentUserRecord() };
+          const combined = mergePosts(state.posts, remotePosts);
+          state.posts = combined;
+          try {
+            localStorage.setItem(SHARED_POSTS_KEY, JSON.stringify(combined));
+          } catch (_) {}
+          saveState();
+          await pushCloudData(combined, cloudUsersMap);
+        }
       }
 
       async function refreshFromCloudLoop() {
-        if (isSyncingCloud) return;
+        if (isSyncingCloud || isCloudInCooldown()) return;
         isSyncingCloud = true;
         try {
           const remoteData = await pullCloudData();
@@ -2360,7 +2390,9 @@
         }
 
         const remoteData = await pullCloudData();
-        cloudUsersMap = remoteData && remoteData.users ? { ...remoteData.users } : {};
+        if (remoteData && remoteData.users) {
+          cloudUsersMap = { ...cloudUsersMap, ...remoteData.users };
+        }
         const accountUid = 'acc_' + cleanUser;
         const passDigest = await hashPassword(cleanUser, rawPass);
         const existingAccount = cloudUsersMap[accountUid];
@@ -2668,10 +2700,22 @@
         };
       }
 
+      function sanitizeVisionLabel(rawText) {
+        let text = String(rawText || '')
+          .replace(/[`"'.!?\n\r]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+        if (!text || text.length > 60) return '';
+        if (/sorry|cannot|error|unable|ai model|image analysis/i.test(text)) return '';
+        if (BLOCKED_WEAK_LABELS.some((b) => text.toLowerCase().includes(b))) return '';
+        return text.split(' ').slice(0, 4).join(' ');
+      }
+
       async function tryQuickVisionHint(dataUrl) {
         if (!navigator.onLine) return null;
+        const smallDataUrl = await compressImageDataUrl(dataUrl, 384, 0.68);
         const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timer = controller ? setTimeout(() => controller.abort(), 3200) : null;
+        const timer = controller ? setTimeout(() => controller.abort(), 3500) : null;
         try {
           const res = await fetch('https://text.pollinations.ai/', {
             method: 'POST',
@@ -2684,22 +2728,19 @@
                   content: [
                     {
                       type: 'text',
-                      text: 'Identify the main object in 1 to 3 words only (example: chip bag, running shoe, plastic bottle, glass jar, laptop). Output only the object name.'
+                      text: 'Name the main object in 1 to 3 words (example: chip bag, running shoe, plastic bottle, glass jar, laptop). Reply with the object name only.'
                     },
-                    { type: 'image_url', image_url: { url: dataUrl } }
+                    { type: 'image_url', image_url: { url: smallDataUrl } }
                   ]
                 }
               ],
               model: 'openai',
-              max_tokens: 15
+              max_tokens: 20
             })
           });
           if (!res.ok) return null;
-          const raw = (await res.text() || '').replace(/[`"'.\n]/g, '').trim();
-          const lower = raw.toLowerCase();
-          if (!raw || raw.length > 45 || /sorry|cannot|error|unable|ai/i.test(raw)) return null;
-          if (BLOCKED_WEAK_LABELS.some((b) => lower.includes(b))) return null;
-          return raw;
+          const rawBody = await res.text();
+          return sanitizeVisionLabel(rawBody) || null;
         } catch (_) {
           return null;
         } finally {
@@ -2712,15 +2753,15 @@
         const hintPromise = tryQuickVisionHint(dataUrl);
         const modelPromise = ensureMobileNetLoaded().then(async (model) => {
           if (!model) return [];
-          return model.classify(imgEl, 3);
+          return model.classify(imgEl, 5);
         });
 
         const [visionHint, predictions] = await Promise.all([hintPromise, modelPromise]);
         const filteredPreds = (predictions || []).filter((p) => {
           const prob = p.probability || 0;
           const nameLower = String(p.className || '').toLowerCase();
-          const isBlockedWeak = BLOCKED_WEAK_LABELS.some((b) => nameLower.includes(b)) && prob < 0.65;
-          return prob >= 0.40 && !isBlockedWeak;
+          const isBlockedWeak = BLOCKED_WEAK_LABELS.some((b) => nameLower.includes(b)) && prob < 0.70;
+          return prob >= 0.16 && !isBlockedWeak;
         });
 
         const rawLabels = filteredPreds.map((p) => p.className);
@@ -2730,14 +2771,16 @@
         const hasConfidentResult = Boolean(visionHint) || filteredPreds.length > 0;
 
         let detectedText = '—';
-        if (visionHint) {
+        if (visionHint && filteredPreds.length) {
+          detectedText = `${visionHint} · ${filteredPreds[0].className} (${Math.round(filteredPreds[0].probability * 100)}%)`;
+        } else if (visionHint) {
           detectedText = visionHint;
         } else if (filteredPreds.length) {
-          detectedText = filteredPreds.map((p) => `${p.className} (${Math.round(p.probability * 100)}%)`).join(' · ');
+          detectedText = filteredPreds.slice(0, 3).map((p) => `${p.className} (${Math.round(p.probability * 100)}%)`).join(' · ');
         } else if (state.lang === 'ar') {
-          detectedText = 'لم يتم التأكد من نوع العنصر بدقة (ثقة منخفضة أو انعكاس/تغليف)';
+          detectedText = 'لم يتم التأكد من نوع العنصر بدقة (جرّب إضاءة أوضح أو تقريب العنصر)';
         } else {
-          detectedText = 'Item could not be identified confidently (low confidence or glare/packaging)';
+          detectedText = 'Item could not be identified confidently (try brighter light or closer framing)';
         }
 
         const advice = buildAdviceForLabels(combinedLabels, detectedText, hasConfidentResult);
@@ -2806,7 +2849,7 @@
 
       function renderScanResult(scanObj) {
         document.getElementById('scanner-result').classList.remove('hidden');
-        const lowConf = typeof scanObj.topConfidence === 'number' && scanObj.topConfidence < 0.40;
+        const lowConf = typeof scanObj.topConfidence === 'number' && scanObj.topConfidence < 0.35;
         document.getElementById('scanner-low-conf-hint').classList.toggle('hidden', !lowConf);
         document.getElementById('result-detected').textContent = scanObj.analysis.detected;
         document.getElementById('result-reuse').textContent = scanObj.analysis.reuse;
@@ -3258,7 +3301,7 @@
       applyLanguage();
       ensureMobileNetLoaded();
       refreshFromCloudLoop();
-      setInterval(refreshFromCloudLoop, 4500);
+      setInterval(refreshFromCloudLoop, 8000);
 
       if (!state.tutorialDone) {
         openTutorial(0, false);
