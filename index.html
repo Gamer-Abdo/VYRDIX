@@ -9,6 +9,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VYRDIX — Global AI Sustainability &amp; Upcycling Network</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+  <link rel="manifest" href="manifest.json" />
   <style>
     :root {
       --bg-page: #f3f8f5;
@@ -2068,9 +2069,24 @@
       let cameraStream = null;
       let newPostImageUrl = '';
       let mobileNetModel = null;
+      let mobileNetLoadingPromise = null;
       let isSyncingCloud = false;
       let lastScrollAt = 0;
       const syncChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel(CHANNEL_NAME) : null;
+
+      async function ensureMobileNetLoaded() {
+        if (mobileNetModel) return mobileNetModel;
+        if (!window.mobilenet) return null;
+        if (!mobileNetLoadingPromise) {
+          mobileNetLoadingPromise = window.mobilenet.load({ version: 1, alpha: 0.5 })
+            .then((m) => {
+              mobileNetModel = m;
+              return m;
+            })
+            .catch(() => null);
+        }
+        return mobileNetLoadingPromise;
+      }
 
       window.addEventListener('scroll', () => {
         lastScrollAt = Date.now();
@@ -2157,7 +2173,6 @@
           cloudUsersMap = remoteData.users || {};
           applyRemoteUserRecordIfExists(cloudUsersMap);
 
-          // لا تستبدل منشوراتك الحالية إذا رجّع السيرفر مصفوفة فارغة أثناء وجود منشورات محلية
           const remotePosts = Array.isArray(remoteData.posts) ? remoteData.posts : [];
           if (!remotePosts.length && state.posts.length > 0) {
             return;
@@ -2584,6 +2599,8 @@
 
         if (tabName !== 'scanner') {
           stopCamera();
+        } else {
+          ensureMobileNetLoaded();
         }
         if (tabName === 'history') {
           renderHistory();
@@ -2606,7 +2623,7 @@
         const matchedCat = detectCategoryFromLabels(labels);
         const pack = ADVICE_PROFILES[matchedCat] || ADVICE_PROFILES.general;
         const langPack = pack[state.lang] || pack.en;
-        const primaryItem = (labels && labels[0]) || detectedText || '';
+        const primaryItem = (labels && labels[0]) || '';
 
         const reuseText = primaryItem
           ? `[${primaryItem}] — ${langPack.reuse}`
@@ -2625,7 +2642,7 @@
       async function tryQuickVisionHint(dataUrl) {
         if (!navigator.onLine) return null;
         const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timer = controller ? setTimeout(() => controller.abort(), 3800) : null;
+        const timer = controller ? setTimeout(() => controller.abort(), 2400) : null;
         try {
           const res = await fetch('https://text.pollinations.ai/', {
             method: 'POST',
@@ -2661,22 +2678,28 @@
 
       async function analyzeImage(dataUrl) {
         const imgEl = document.getElementById('scanner-preview-img');
-        let predictions = [];
-        if (window.mobilenet) {
-          if (!mobileNetModel) {
-            mobileNetModel = await window.mobilenet.load({ version: 2, alpha: 1.0 });
-          }
-          predictions = await mobileNetModel.classify(imgEl, 3);
-        }
+        const hintPromise = tryQuickVisionHint(dataUrl);
+        const modelPromise = ensureMobileNetLoaded().then(async (model) => {
+          if (!model) return [];
+          return model.classify(imgEl, 3);
+        });
 
-        const rawLabels = (predictions || []).map((p) => p.className);
-        const topConfidence = predictions && predictions[0] ? predictions[0].probability : 0;
-        const visionHint = await tryQuickVisionHint(dataUrl);
+        const [visionHint, predictions] = await Promise.all([hintPromise, modelPromise]);
+        const validPreds = (predictions || []).filter((p) => (p.probability || 0) >= 0.22);
+        const rawLabels = validPreds.map((p) => p.className);
+        const topConfidence = validPreds[0] ? validPreds[0].probability : 0;
 
         const combinedLabels = visionHint ? [visionHint, ...rawLabels] : rawLabels;
-        const detectedText = visionHint
-          ? `${visionHint}${rawLabels.length ? ` · ${rawLabels.slice(0, 2).map((l, i) => `${l} (${Math.round((predictions[i]?.probability || 0) * 100)}%)`).join(' · ')}` : ''}`
-          : (predictions || []).map((p) => `${p.className} (${Math.round(p.probability * 100)}%)`).join(' · ') || '—';
+        let detectedText = '—';
+        if (visionHint) {
+          detectedText = visionHint;
+        } else if (validPreds.length) {
+          detectedText = validPreds.map((p) => `${p.className} (${Math.round(p.probability * 100)}%)`).join(' · ');
+        } else if (state.lang === 'ar') {
+          detectedText = 'عنصر غير واضح بما يكفي لتحديد نوعه بدقة';
+        } else {
+          detectedText = 'Object not clear enough for confident classification';
+        }
 
         const advice = buildAdviceForLabels(combinedLabels, detectedText);
         return {
@@ -3191,6 +3214,7 @@
       applyTheme();
       bindEvents();
       applyLanguage();
+      ensureMobileNetLoaded();
       refreshFromCloudLoop();
       setInterval(refreshFromCloudLoop, 4500);
 
