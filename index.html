@@ -812,12 +812,15 @@
           Create an account or sign in to sync across devices and comment.
         </div>
 
-        <div style="display:flex;gap:6px;margin-top:8px;">
+        <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
           <button type="button" id="open-auth-modal-btn" class="btn-primary" style="flex:1;justify-content:center;" data-i18n="account_auth_btn">
             Account / Sign In
           </button>
           <button type="button" id="account-logout-btn" class="btn-secondary hidden" data-i18n="logout_btn">
             Logout
+          </button>
+          <button type="button" id="delete-account-btn" class="btn-danger-soft hidden" data-i18n="delete_account_btn">
+            Delete Account
           </button>
         </div>
       </div>
@@ -833,7 +836,19 @@
       <section id="tab-feed">
         <div class="feed-toolbar">
           <div id="category-pills" class="cat-list"></div>
-          <input type="search" id="feed-search" class="search-input" placeholder="Search tips..." />
+          <input
+            type="search"
+            id="feed-search"
+            name="vyrdix_feed_filter_query"
+            class="search-input"
+            placeholder="Search tips..."
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            data-lpignore="true"
+            data-form-type="other"
+          />
         </div>
         <div id="posts-container" class="post-list"></div>
       </section>
@@ -1023,6 +1038,7 @@
     </div>
   </div>
 
+  <!-- التوتوريال الأولى (محفوظة كما هي) -->
   <div id="tutorial-modal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-head">
@@ -1078,12 +1094,44 @@
     </div>
   </div>
 
+  <!-- توتوريال مخصصة لكل قسم تظهر مرة واحدة فقط -->
+  <div id="section-tutorial-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title" id="section-tutorial-title"></h3>
+        <button type="button" class="icon-btn" id="close-section-tutorial-btn">✕</button>
+      </div>
+      <div id="section-tutorial-body" style="font-size:0.9rem;color:var(--text-muted);line-height:1.65;"></div>
+      <div class="modal-footer">
+        <button type="button" id="section-tutorial-done-btn" class="btn-primary" data-i18n="got_it_btn">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- تأكيد حذف الحساب -->
+  <div id="delete-account-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title" style="color:var(--danger-text);" data-i18n="delete_account_btn">Delete Account</h3>
+        <button type="button" class="icon-btn" id="close-delete-account-modal-btn">✕</button>
+      </div>
+      <p style="font-size:0.88rem;color:var(--text-muted);" data-i18n="delete_account_confirm_msg">
+        Are you sure you want to permanently delete your account and local points/scans?
+      </p>
+      <div class="modal-footer">
+        <button type="button" id="cancel-delete-account-btn" class="btn-secondary" data-i18n="cancel_btn">Cancel</button>
+        <button type="button" id="confirm-delete-account-btn" class="btn-danger-soft" data-i18n="confirm_delete_account_btn">Yes, Delete Account</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast-box" class="toast hidden"></div>
 
   <script>
     (function () {
       const STORAGE_KEY = 'vyrdix_session_v1';
       const SHARED_POSTS_KEY = 'vyrdix_shared_posts_v1';
+      const SEEN_SECTION_TUTORIALS_KEY = 'vyrdix_seen_section_tutorials_v1';
       const CHANNEL_NAME = 'vyrdix_live_sync_v1';
       const CLOUD_BIN_URL = 'https://api.npoint.io/301cc0367ebb4d7dda9a';
 
@@ -1097,6 +1145,45 @@
 
       const CATEGORIES = ['all', 'recycling', 'zero_waste', 'gardening', 'energy'];
       const NOTIF_TOPICS = ['recycling', 'zero_waste', 'gardening', 'energy', 'comments'];
+
+      const SECTION_GUIDES = {
+        ar: {
+          feed: {
+            title: 'إرشاد المجتمع البيئي',
+            body: 'هنا تستعرض النصائح والأفكار البيئية، وتفلتر حسب التصنيف، أو تضغط إعجاب وتعلق مع المجتمع. (تظهر هذه الرسالة مرة واحدة فقط)'
+          },
+          scanner: {
+            title: 'إرشاد الماسح الذكي',
+            body: 'افتح الكاميرا أو ارفع صورة لعنصر يومي ليقوم النظام بالتعرف عليه واقتراح طرق عملية لإعادة استخدامه أو تدويره ومشاركتها. (تظهر مرة واحدة فقط)'
+          },
+          history: {
+            title: 'إرشاد السجل',
+            body: 'هنا تجد سجل الفحوصات السابقة ومنشوراتك التي شاركتها في المنصة لمتابعة نشاطك بسهولة. (تظهر مرة واحدة فقط)'
+          },
+          post_modal: {
+            title: 'إرشاد نشر نصيحة جديدة',
+            body: 'اختر التصنيف المناسب، اكتب فكرتك أو نصيحتك البيئية بوضوح، وأضف صورة اختيارية للحصول على نقاط إضافية. (تظهر مرة واحدة فقط)'
+          }
+        },
+        en: {
+          feed: {
+            title: 'Community Feed Guide',
+            body: 'Browse eco tips, filter by category, like posts, and comment with the community. (Shown only once)'
+          },
+          scanner: {
+            title: 'Smart Scanner Guide',
+            body: 'Use your camera or upload an image to detect everyday items and get practical reuse and recycling ideas. (Shown only once)'
+          },
+          history: {
+            title: 'History Guide',
+            body: 'View your past image scans and published advice posts in one place. (Shown only once)'
+          },
+          post_modal: {
+            title: 'Post Advice Guide',
+            body: 'Pick a category, write your sustainability tip, and attach an optional photo to earn points. (Shown only once)'
+          }
+        }
+      };
 
       const I18N = {
         ar: {
@@ -1114,6 +1201,11 @@
           save_account_btn: 'حفظ الحساب والمتابعة',
           must_choose_account_msg: 'اكتب بيانات حسابك واضغط "حفظ الحساب والمتابعة" لإتمام الدخول.',
           logout_btn: 'خروج',
+          delete_account_btn: 'حذف الحساب',
+          delete_account_confirm_msg: 'هل أنت متأكد من حذف حسابك نهائياً ومسح النقاط والفحوصات المحلية المرتبطة به؟',
+          confirm_delete_account_btn: 'نعم، احذف الحساب',
+          account_deleted_toast: 'تم حذف الحساب وبياناته بنجاح.',
+          got_it_btn: 'فهمت',
           username_label: 'اسم المستخدم (حروف إنجليزية وأرقام)',
           password_label: 'كلمة المرور (4 أحرف على الأقل)',
           verified_member_label: 'حساب محفوظ',
@@ -1201,6 +1293,11 @@
           save_account_btn: 'Save Account & Continue',
           must_choose_account_msg: 'Enter your account details and click "Save Account & Continue".',
           logout_btn: 'Logout',
+          delete_account_btn: 'Delete Account',
+          delete_account_confirm_msg: 'Are you sure you want to permanently delete your account and local points/scans?',
+          confirm_delete_account_btn: 'Yes, Delete Account',
+          account_deleted_toast: 'Account deleted.',
+          got_it_btn: 'Got it',
           username_label: 'Username (letters & numbers)',
           password_label: 'Password (min 4 chars)',
           verified_member_label: 'Saved Account',
@@ -1288,6 +1385,11 @@
           save_account_btn: 'Enregistrer et continuer',
           must_choose_account_msg: 'Validez votre compte pour continuer.',
           logout_btn: 'Quitter',
+          delete_account_btn: 'Supprimer le compte',
+          delete_account_confirm_msg: 'Voulez-vous vraiment supprimer votre compte et vos données locales ?',
+          confirm_delete_account_btn: 'Oui, supprimer',
+          account_deleted_toast: 'Compte supprimé.',
+          got_it_btn: 'Compris',
           username_label: 'Identifiant (lettres et chiffres)',
           password_label: 'Mot de passe (min 4 car.)',
           verified_member_label: 'Compte actif',
@@ -1375,6 +1477,11 @@
           save_account_btn: 'Guardar y continuar',
           must_choose_account_msg: 'Guarda tu cuenta para avanzar.',
           logout_btn: 'Salir',
+          delete_account_btn: 'Eliminar cuenta',
+          delete_account_confirm_msg: '¿Seguro que quieres eliminar tu cuenta y tus datos locales?',
+          confirm_delete_account_btn: 'Sí, eliminar cuenta',
+          account_deleted_toast: 'Cuenta eliminada.',
+          got_it_btn: 'Entendido',
           username_label: 'Usuario (letras y números)',
           password_label: 'Contraseña (mín. 4 car.)',
           verified_member_label: 'Cuenta guardada',
@@ -1462,6 +1569,11 @@
           save_account_btn: 'Speichern & weiter',
           must_choose_account_msg: 'Speichere dein Konto, um fortzufahren.',
           logout_btn: 'Abmelden',
+          delete_account_btn: 'Konto löschen',
+          delete_account_confirm_msg: 'Möchtest du dein Konto und deine lokalen Daten dauerhaft löschen?',
+          confirm_delete_account_btn: 'Ja, Konto löschen',
+          account_deleted_toast: 'Konto gelöscht.',
+          got_it_btn: 'Verstanden',
           username_label: 'Benutzername (Buchstaben & Zahlen)',
           password_label: 'Passwort (mind. 4 Zeichen)',
           verified_member_label: 'Gespeichertes Konto',
@@ -2047,6 +2159,36 @@
         }
       }
 
+      function loadSeenSectionTutorials() {
+        try {
+          const raw = localStorage.getItem(SEEN_SECTION_TUTORIALS_KEY);
+          if (raw) {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr)) return new Set(arr);
+          }
+        } catch (_) {}
+        return new Set();
+      }
+
+      function markSectionTutorialSeen(sectionKey) {
+        seenSectionTutorials.add(sectionKey);
+        try {
+          localStorage.setItem(SEEN_SECTION_TUTORIALS_KEY, JSON.stringify(Array.from(seenSectionTutorials)));
+        } catch (_) {}
+      }
+
+      function maybeShowSectionTutorialOnce(sectionKey) {
+        if (!sectionKey || seenSectionTutorials.has(sectionKey)) return;
+        const langPack = SECTION_GUIDES[state.lang] || SECTION_GUIDES.en;
+        const info = langPack[sectionKey] || SECTION_GUIDES.en[sectionKey];
+        if (!info) return;
+
+        markSectionTutorialSeen(sectionKey);
+        document.getElementById('section-tutorial-title').textContent = info.title;
+        document.getElementById('section-tutorial-body').textContent = info.body;
+        document.getElementById('section-tutorial-modal').classList.remove('hidden');
+      }
+
       function loadState() {
         const defaultUid = getOrCreateDeviceUserId();
         try {
@@ -2242,6 +2384,7 @@
 
       let state = loadState();
       state.posts = mergePosts(state.posts, readSharedPosts());
+      let seenSectionTutorials = loadSeenSectionTutorials();
       let cloudUsersMap = {};
 
       let activeTab = 'feed';
@@ -2499,17 +2642,61 @@
       function renderAccountStatusBox() {
         const statusEl = document.getElementById('account-status-text');
         const logoutBtn = document.getElementById('account-logout-btn');
+        const deleteBtn = document.getElementById('delete-account-btn');
         const authBtn = document.getElementById('open-auth-modal-btn');
 
         if (state.authenticated && state.username) {
           statusEl.innerHTML = `<strong>${escapeHtml(state.profile.name)}</strong> (@${escapeHtml(state.username)}) <span class="verified-badge">✓ ${escapeHtml(t('verified_member_label'))}</span>`;
           logoutBtn.classList.remove('hidden');
+          deleteBtn.classList.remove('hidden');
           authBtn.textContent = t('account_auth_btn');
         } else {
           statusEl.textContent = t('account_guest_prompt');
           logoutBtn.classList.add('hidden');
+          deleteBtn.classList.add('hidden');
           authBtn.textContent = t('account_auth_btn');
         }
+      }
+
+      async function deleteCurrentAccount() {
+        const uidToRemove = state.userId;
+        if (cloudUsersMap && uidToRemove && cloudUsersMap[uidToRemove]) {
+          delete cloudUsersMap[uidToRemove];
+        }
+
+        const freshUid = 'usr_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36);
+        try {
+          localStorage.setItem('vyrdix_device_uid', freshUid);
+        } catch (_) {}
+
+        state = {
+          userId: freshUid,
+          authenticated: false,
+          username: '',
+          passHash: '',
+          lang: state.lang,
+          darkMode: state.darkMode,
+          points: 0,
+          tutorialDone: true,
+          notifications: state.notifications,
+          profile: {
+            name: 'VYRDIX Explorer',
+            handle: '@vyrdix',
+            country: '🌍 Global',
+            bio: 'Sharing practical reuse ideas, zero-waste habits, and everyday circular living worldwide.'
+          },
+          posts: state.posts,
+          scans: []
+        };
+
+        tutorialAccountResolved = false;
+        saveState();
+        renderProfile();
+        renderAccountStatusBox();
+        renderFeed();
+        renderHistory();
+        await pushCloudData(state.posts, cloudUsersMap);
+        showToast(t('account_deleted_toast'));
       }
 
       async function registerOrLoginUser({ mode, usernameInput, passwordInput, displayNameInput }) {
@@ -2803,6 +2990,9 @@
         }
         if (tabName === 'history') {
           renderHistory();
+        }
+        if (state.tutorialDone) {
+          maybeShowSectionTutorialOnce(tabName);
         }
       }
 
@@ -3261,6 +3451,28 @@
           renderHistory();
         });
 
+        const deleteModal = document.getElementById('delete-account-modal');
+        document.getElementById('delete-account-btn').addEventListener('click', () => {
+          deleteModal.classList.remove('hidden');
+        });
+        document.getElementById('close-delete-account-modal-btn').addEventListener('click', () => {
+          deleteModal.classList.add('hidden');
+        });
+        document.getElementById('cancel-delete-account-btn').addEventListener('click', () => {
+          deleteModal.classList.add('hidden');
+        });
+        document.getElementById('confirm-delete-account-btn').addEventListener('click', async () => {
+          deleteModal.classList.add('hidden');
+          await deleteCurrentAccount();
+        });
+
+        document.getElementById('close-section-tutorial-btn').addEventListener('click', () => {
+          document.getElementById('section-tutorial-modal').classList.add('hidden');
+        });
+        document.getElementById('section-tutorial-done-btn').addEventListener('click', () => {
+          document.getElementById('section-tutorial-modal').classList.add('hidden');
+        });
+
         document.getElementById('tut-mode-register').addEventListener('click', () => setTutAuthMode('register'));
         document.getElementById('tut-mode-login').addEventListener('click', () => setTutAuthMode('login'));
         document.getElementById('tut-auth-save-btn').addEventListener('click', async () => {
@@ -3384,6 +3596,9 @@
           document.getElementById('new-post-form').reset();
           renderCategorySelect();
           postModal.classList.remove('hidden');
+          if (state.tutorialDone) {
+            maybeShowSectionTutorialOnce('post_modal');
+          }
         });
         document.getElementById('close-post-modal-btn').addEventListener('click', () => postModal.classList.add('hidden'));
         document.getElementById('cancel-post-modal-btn').addEventListener('click', () => postModal.classList.add('hidden'));
