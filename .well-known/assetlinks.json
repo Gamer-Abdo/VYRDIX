@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.gamer_abdo.twa",
+        "sha256_cert_fingerprints": ["16:F0:52:9E:55:E0:12:86:86:88:71:17:CC:2A:E8:48:9A:5E:A1:92:F2:03:01:06:02:5B:1C:4A:92:D1:CC:BB"]
+      }
+    }]
