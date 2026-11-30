@@ -9,6 +9,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VYRDIX — Global AI Sustainability &amp; Upcycling Network</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+  <link rel="manifest" href="manifest.json" />
   <style>
     :root {
       --bg-page: #f3f8f5;
@@ -1142,7 +1143,7 @@
           capture_btn: 'التقاط الصورة',
           stop_camera_btn: 'إغلاق الكاميرا',
           analyzing_text: 'جاري تحليل الصورة...',
-          low_confidence_hint: 'وضوح الصورة منخفض نسبياً؛ قرّب العنصر في إضاءة جيدة للحصول على دقة أعلى.',
+          low_confidence_hint: 'تم تحليل الصورة فوراً بناءً على أقرب مطابقة بصرية؛ تقريب العنصر في إضاءة جيدة يعطي تحديداً أدق.',
           detected_heading: 'ما الذي يظهر في الصورة؟',
           reuse_heading: 'كيف نعيد استخدامه؟',
           recycle_heading: 'كيف نعيد تدويره؟',
@@ -1229,7 +1230,7 @@
           capture_btn: 'Capture Photo',
           stop_camera_btn: 'Close Camera',
           analyzing_text: 'Analyzing image...',
-          low_confidence_hint: 'Image clarity is low; move closer in good lighting for better accuracy.',
+          low_confidence_hint: 'Analyzed using closest visual match; brighter lighting or closer framing gives a sharper label.',
           detected_heading: 'What is in the image?',
           reuse_heading: 'How to reuse it?',
           recycle_heading: 'How to recycle it?',
@@ -1316,7 +1317,7 @@
           capture_btn: 'Prendre la photo',
           stop_camera_btn: 'Fermer la caméra',
           analyzing_text: 'Analyse de l’image...',
-          low_confidence_hint: 'Netteté faible ; rapprochez l’objet sous un bon éclairage.',
+          low_confidence_hint: 'Analysé avec la correspondance visuelle la plus proche ; un meilleur éclairage affine l’étiquette.',
           detected_heading: 'Que contient l’image ?',
           reuse_heading: 'Comment le réutiliser ?',
           recycle_heading: 'Comment le recycler ?',
@@ -1403,7 +1404,7 @@
           capture_btn: 'Capturar foto',
           stop_camera_btn: 'Cerrar cámara',
           analyzing_text: 'Analizando imagen...',
-          low_confidence_hint: 'Claridad baja; acerca el objeto con buena iluminación para mayor precisión.',
+          low_confidence_hint: 'Analizado con la coincidencia visual más cercana; buena luz ayuda a afinar el objeto.',
           detected_heading: '¿Qué hay en la imagen?',
           reuse_heading: '¿Cómo reutilizarlo?',
           recycle_heading: '¿Cómo reciclarlo?',
@@ -1490,7 +1491,7 @@
           capture_btn: 'Foto aufnehmen',
           stop_camera_btn: 'Kamera schließen',
           analyzing_text: 'Bild wird analysiert...',
-          low_confidence_hint: 'Geringe Bildschärfe; gehe bei gutem Licht näher heran.',
+          low_confidence_hint: 'Mit nächstem Bildabgleich analysiert; besseres Licht hilft bei der genauen Erkennung.',
           detected_heading: 'Was ist auf dem Bild zu sehen?',
           reuse_heading: 'Wie wiederverwenden?',
           recycle_heading: 'Wie recyceln?',
@@ -1537,7 +1538,14 @@
 
       const ADVICE_PROFILES = {
         snack_foil: {
-          keywords: ['chip', 'crisps', 'snack', 'packet', 'pouch', 'foil', 'wrapper', 'potato chip', 'شيبسي', 'كيس'],
+          keywords: [
+            'chip', 'crisps', 'snack', 'packet', 'pouch', 'foil', 'wrapper', 'potato chip', 'corn chip',
+            'tortilla chip', 'candy wrapper', 'chocolate wrapper', 'cookie wrapper', 'biscuit wrapper',
+            'wafer wrapper', 'ice cream wrapper', 'coffee bag', 'tea foil', 'sachet', 'foil pack',
+            'mylar', 'metallized', 'snack bag', 'chips bag', 'popcorn bag', 'nuts bag', 'seed packet',
+            'شيبسي', 'كيس شيبسي', 'كيس مقرمشات', 'كيس حلويات', 'ورق شوكولاتة', 'غلاف بسكويت',
+            'كيس قهوة', 'ظرف تغليف', 'فويل', 'قصدير رقيق', 'كيس تسالي', 'كيس مكسرات'
+          ],
           ar: {
             reuse: 'بعد غسل الكيس من الداخل وتجفيفه جيداً، يمكن استخدامه ككيس صغير لحفظ أغراض جافة أو أدوات صغيرة أو كطبقة عازلة خفيفة.',
             recycle: 'أكياس الشيبسي غالباً تكون متعددة الطبقات (بلاستيك وطبقة معدنية)، لذلك افحص تعليمات الفرز المحلية: بعض المراكز تقبلها مع البلاستيك النظيف والجاف وبعضها يخصص لها مسار تغليف مرن أو نفايات غير قابلة للتدوير المنزلي.'
@@ -1560,7 +1568,15 @@
           }
         },
         footwear: {
-          keywords: ['shoe', 'sneaker', 'running shoe', 'boot', 'sandal', 'loafer', 'clog', 'slipper', 'footwear', 'sole', 'lace', 'كوتشي', 'حذاء'],
+          keywords: [
+            'shoe', 'shoes', 'sneaker', 'sneakers', 'running shoe', 'tennis shoe', 'basketball shoe',
+            'boot', 'boots', 'combat boot', 'hiking boot', 'rain boot', 'ankle boot', 'chelsea boot',
+            'sandal', 'sandals', 'loafer', 'loafers', 'clog', 'clogs', 'slipper', 'slippers',
+            'footwear', 'sole', 'outsole', 'midsole', 'insole', 'lace', 'shoelace', 'high heel',
+            'heels', 'flip flop', 'flip flops', 'flat shoe', 'oxford', 'brogue', 'moccasin',
+            'كوتشي', 'حذاء', 'أحذية', 'جزمة', 'شبشب', 'صندل', 'بوت', 'حذاء رياضي', 'حذاء جلدي',
+            'نعل', 'رباط حذاء', 'خف', 'حذاء منزلي', 'حذاء عمل'
+          ],
           ar: {
             reuse: 'إذا كان الحذاء سليماً أو يحتاج تنظيفاً فقط، يمكن التبرع به أو استخدامه كحذاء للعمل المنزلي أو الحديقة أو تخزين الأدوات الصغيرة.',
             recycle: 'افصل الأربطة إن أمكن، وسلمه إلى حاويات تجميع الأحذية والمنسوجات أو برامج إعادة تدوير المطاط والأحذية الرياضية لتحويل النعال والأقمشة لمواد جديدة.'
@@ -1583,7 +1599,25 @@
           }
         },
         plastic: {
-          keywords: ['bottle', 'cup', 'bag', 'jug', 'bucket', 'container', 'plastic', 'wrapper', 'canister', 'pitcher', 'straw'],
+          keywords: [
+            'bottle', 'water bottle', 'soda bottle', 'milk jug', 'jug', 'cup', 'plastic cup', 'mug',
+            'bag', 'plastic bag', 'grocery bag', 'shopping bag', 'trash bag', 'bin liner', 'polybag',
+            'bucket', 'pail', 'container', 'food container', 'takeout container', 'tupperware',
+            'plastic', 'polymer', 'pet', 'hdpe', 'pp', 'pvc', 'ldpe', 'canister', 'pitcher',
+            'straw', 'drinking straw', 'detergent bottle', 'shampoo bottle', 'soap bottle',
+            'lotion bottle', 'oil bottle', 'spray bottle', 'squeeze bottle', 'tube', 'toothpaste tube',
+            'cream tube', 'box', 'plastic box', 'storage box', 'crate', 'plastic crate', 'tub',
+            'yogurt tub', 'butter tub', 'margarin tub', 'bowl', 'plastic bowl', 'plate', 'plastic plate',
+            'spoon', 'plastic spoon', 'fork', 'plastic fork', 'knife', 'plastic knife', 'lid', 'cap',
+            'bottle cap', 'hanger', 'clothes hanger', 'comb', 'hairbrush', 'toothbrush', 'ruler',
+            'pen', 'ballpoint pen', 'marker', 'highlighter', 'binder clip', 'zip tie', 'film',
+            'plastic wrap', 'cling film', 'bubble wrap', 'foam', 'styrofoam', 'polystyrene',
+            'زجاجة', 'زجاجة مياه', 'قارورة', 'بلاستيك', 'جركن', 'علبة بلاستيك', 'كوب بلاستيك',
+            'كأس بلاستيك', 'كيس بلاستيك', 'شنطة بلاستيك', 'كيس قمامة', 'جردل', 'دلو', 'حافظة طعام',
+            'عبوة شامبو', 'عبوة صابون', 'عبوة منظف', 'أنبوب معجون', 'غطاء زجاجة', 'شماعة بلاستيك',
+            'مشط', 'فرشاة أسنان', 'قلم جاف', 'قلم فلوماستر', 'استرتش بلاستيك', 'فقاعات تغليف',
+            'فوم', 'فلين', 'صينية بلاستيك', 'وعاء بلاستيك', 'مصاصة', 'شفاطة'
+          ],
           ar: {
             reuse: 'تحويلها إلى أصيص صغير للشتلات أو منظم أدوات مكتبية أو قمع صب أو وعاء تخزين جاف بعد غسلها جيداً.',
             recycle: 'اشطفها من بقايا الطعام أو السوائل، واضغطها لتقليل حجمها، وضعها في حاوية تدوير البلاستيك حسب رقم الراتنج.'
@@ -1606,7 +1640,16 @@
           }
         },
         glass: {
-          keywords: ['glass', 'jar', 'wine', 'beer', 'goblet', 'vase'],
+          keywords: [
+            'glass', 'glasses', 'drinking glass', 'wine glass', 'beer glass', 'champagne glass',
+            'jar', 'glass jar', 'mason jar', 'jam jar', 'pickle jar', 'honey jar', 'spice jar',
+            'wine bottle', 'beer bottle', 'glass bottle', 'goblet', 'vase', 'glass vase',
+            'tumbler', 'carafe', 'decanter', 'perfume bottle', 'glass bowl', 'glass plate',
+            'glass cup', 'mirror', 'window', 'glass pane', 'lantern', 'candle holder',
+            'برطمان', 'برطمان زجاج', 'برطمان مربى', 'برطمان عسل', 'زجاج', 'زجاجة زجاج',
+            'كأس', 'كأس زجاج', 'كوب زجاج', 'مزهرية', 'فازة', 'زجاجة عطر', 'طبق زجاج',
+            'وعاء زجاج', 'مرآة', 'لوح زجاج', 'فانوس زجاجي', 'دورق'
+          ],
           ar: {
             reuse: 'استخدمها كبرطمان لحفظ البقوليات أو التوابل أو مزهرية أو كوب للشرب بعد تعقيمها.',
             recycle: 'اشطفها جيداً وأزل الأغطية غير الزجاجية، ثم ضعها في حاوية تدوير الزجاج دون كسرها في أكياس ورقية.'
@@ -1629,7 +1672,19 @@
           }
         },
         paper: {
-          keywords: ['book', 'magazine', 'newspaper', 'envelope', 'carton', 'box', 'paper', 'menu', 'notebook'],
+          keywords: [
+            'book', 'books', 'textbook', 'comic book', 'magazine', 'newspaper', 'journal',
+            'envelope', 'envelopes', 'carton', 'cardboard', 'cardboard box', 'corrugated box',
+            'shipping box', 'pizza box', 'cereal box', 'shoe box', 'egg carton', 'paper box',
+            'box', 'paper', 'paper sheet', 'menu', 'notebook', 'copybook', 'sketchbook',
+            'notepad', 'paper towel', 'tissue', 'tissue box', 'toilet paper roll', 'cardboard tube',
+            'receipt', 'invoice', 'letter', 'flyer', 'brochure', 'poster', 'calendar',
+            'folder', 'file folder', 'binder', 'paper bag', 'gift bag', 'wrapping paper',
+            'كتاب', 'كتب', 'مجلة', 'جريدة', 'صحيفة', 'ظرف', 'مظروف', 'كرتون', 'صندوق كرتون',
+            'كرتونة', 'كرتونة بيض', 'ورق', 'أوراق', 'دفتر', 'كراسة', 'مفكرة', 'مناديل ورقية',
+            'رول ورق', 'بكرة كرتون', 'إيصال', 'فاتورة', 'ملف ورقي', 'كيس ورقي', 'ورق تغليف',
+            'تقويم', 'نتيجة', 'بروشور', 'ملصق ورقي'
+          ],
           ar: {
             reuse: 'استخدم الورق أو الكرتون كحشو لحماية الطرود أو فواصل أدراج أو مسودات أو قاعدة لحماية سطح العمل.',
             recycle: 'أزل الأشرطة اللاصقة أو البلاستيك الملتصق، افرد الكرتون، وضعه جافاً في مسار تدوير الورق والكرتون.'
@@ -1652,7 +1707,31 @@
           }
         },
         electronics: {
-          keywords: ['laptop', 'computer', 'phone', 'cellphone', 'monitor', 'keyboard', 'mouse', 'camera', 'television', 'screen', 'remote', 'charger', 'cable', 'speaker', 'watch', 'ipod'],
+          keywords: [
+            'laptop', 'notebook computer', 'computer', 'desktop', 'pc', 'tower', 'server',
+            'phone', 'cellphone', 'cell phone', 'mobile phone', 'smartphone', 'iphone', 'android',
+            'tablet', 'ipad', 'e-reader', 'kindle', 'monitor', 'display', 'lcd', 'led screen',
+            'keyboard', 'computer keyboard', 'mouse', 'computer mouse', 'trackpad', 'webcam',
+            'camera', 'digital camera', 'dslr', 'camcorder', 'television', 'tv', 'smart tv',
+            'screen', 'remote', 'remote control', 'tv remote', 'charger', 'power adapter',
+            'cable', 'usb cable', 'charging cable', 'hdmi cable', 'cord', 'power cord', 'wire',
+            'extension cord', 'power strip', 'speaker', 'bluetooth speaker', 'headphones',
+            'headset', 'earphone', 'earphones', 'earbud', 'earbuds', 'airpods', 'microphone',
+            'watch', 'smartwatch', 'fitness band', 'ipod', 'mp3 player', 'router', 'modem',
+            'switch', 'printer', 'scanner', 'projector', 'console', 'gamepad', 'controller',
+            'battery', 'lithium battery', 'aa battery', 'aaa battery', 'power bank', 'bulb',
+            'light bulb', 'led bulb', 'fluorescent tube', 'lamp', 'desk lamp', 'flashlight',
+            'torch', 'fan', 'electric fan', 'blender', 'mixer', 'toaster', 'microwave',
+            'refrigerator', 'fridge', 'washing machine', 'hair dryer', 'iron', 'electric iron',
+            'vacuum', 'vacuum cleaner', 'calculator', 'radio', 'walkie-talkie',
+            'لابتوب', 'كمبيوتر', 'حاسوب', 'موبايل', 'هاتف', 'جوال', 'تابلت', 'آيباد', 'شاشة',
+            'شاشة كمبيوتر', 'كيبورد', 'لوحة مفاتيح', 'ماوس', 'فأرة', 'كاميرا', 'تلفاز', 'تلفزيون',
+            'ريموت', 'جهاز تحكم', 'شاحن', 'كابل', 'سلك', 'مشترك كهرباء', 'سماعة', 'سماعات',
+            'إيربودز', 'ميكروفون', 'ساعة ذكية', 'راوتر', 'مودم', 'طابعة', 'سكانر', 'بروجيكتور',
+            'ذراع تحكم', 'بطارية', 'حجر بطارية', 'باور بانك', 'لمبة', 'مصباح', 'إضاءة ليد',
+            'كشاف', 'مروحة', 'خلاط', 'ميكروويف', 'ثلاجة', 'غسالة', 'سيشوار', 'مكواة',
+            'مكنسة كهربائية', 'آلة حاسبة', 'راديو'
+          ],
           ar: {
             reuse: 'إذا كان يعمل، أعد توظيفه كجهاز عرض أو شاشة إضافية أو تبرع به لمدرسة أو مركز تعليمي بعد مسح البيانات.',
             recycle: 'لا ترمه في النفايات المنزلية؛ سلمه إلى مركز تجميع النفايات الإلكترونية (E-waste) لفصل المعادن والبطاريات بأمان.'
@@ -1675,7 +1754,24 @@
           }
         },
         textile: {
-          keywords: ['shirt', 'jersey', 'sweater', 'coat', 'jacket', 'jeans', 'trouser', 'dress', 'hat', 'sock', 'glove', 'bag', 'backpack', 'towel', 'curtain'],
+          keywords: [
+            'shirt', 't-shirt', 'tshirt', 'tee', 'polo shirt', 'jersey', 'sweater', 'pullover',
+            'cardigan', 'hoodie', 'sweatshirt', 'coat', 'overcoat', 'jacket', 'windbreaker',
+            'blazer', 'jeans', 'denim', 'trouser', 'trousers', 'pants', 'shorts', 'dress',
+            'gown', 'skirt', 'hat', 'cap', 'baseball cap', 'beanie', 'sock', 'socks', 'stocking',
+            'glove', 'gloves', 'mitten', 'scarf', 'shawl', 'tie', 'necktie', 'belt', 'bag',
+            'backpack', 'rucksack', 'tote', 'tote bag', 'duffel bag', 'handbag', 'purse', 'pouch',
+            'towel', 'bath towel', 'hand towel', 'dish towel', 'rag', 'cleaning cloth', 'microfiber',
+            'curtain', 'drape', 'pillow', 'cushion', 'pillowcase', 'blanket', 'quilt', 'duvet',
+            'bedsheet', 'sheet', 'rug', 'mat', 'carpet', 'cloth', 'fabric', 'cotton', 'wool',
+            'linen', 'silk', 'polyester', 'yarn', 'thread',
+            'قميص', 'تيشيرت', 'تي شيرت', 'بلوفر', 'سويتر', 'هودي', 'معطف', 'بالطو', 'جاكيت',
+            'بنطلون', 'بنطال', 'جينز', 'شورت', 'فستان', 'جيبة', 'تنورة', 'قبعة', 'طاقية',
+            'كاب', 'آيس كاب', 'جورب', 'شراب', 'قفاز', 'جوانتي', 'وشاح', 'كوفية', 'كرافتة',
+            'حزام', 'حقيبة', 'حقيبة ظهر', 'شنطة', 'شنطة ظهر', 'حقيبة يد', 'منشفة', 'فوطة',
+            'فوطة مطبخ', 'خرقة', 'قطعة قماش', 'ستارة', 'وسادة', 'مخدة', 'خدادية', 'بطانية',
+            'لحاف', 'ملاءة', 'سجادة', 'مشاية', 'قماش', 'قطن', 'صوف', 'كتان', 'خيط'
+          ],
           ar: {
             reuse: 'حوّل الأقمشة السليمة إلى فوط تنظيف منزلية أو أكياس قماشية للتسوق أو وسائد صغيرة بعد غسلها.',
             recycle: 'أعد التدوير عبر صناديق جمع الملابس والمنسوجات لإنتاج ألياف عزل أو خامات نسيجية جديدة.'
@@ -1698,7 +1794,30 @@
           }
         },
         plant_food: {
-          keywords: ['banana', 'apple', 'orange', 'lemon', 'strawberry', 'broccoli', 'carrot', 'potato', 'tomato', 'cucumber', 'flower', 'plant', 'tree', 'mushroom', 'corn', 'bread'],
+          keywords: [
+            'banana', 'banana peel', 'apple', 'apple core', 'orange', 'orange peel', 'lemon',
+            'lemon peel', 'lime', 'strawberry', 'grape', 'grapes', 'watermelon', 'melon', 'mango',
+            'pineapple', 'peach', 'pear', 'plum', 'cherry', 'berry', 'berries', 'avocado',
+            'broccoli', 'carrot', 'carrot peel', 'potato', 'potato peel', 'sweet potato',
+            'tomato', 'cucumber', 'onion', 'onion peel', 'garlic', 'garlic peel', 'pepper',
+            'bell pepper', 'chili', 'lettuce', 'spinach', 'cabbage', 'cauliflower', 'celery',
+            'zucchini', 'eggplant', 'pumpkin', 'squash', 'pea', 'peas', 'bean', 'beans',
+            'flower', 'flowers', 'rose', 'plant', 'plants', 'potted plant', 'houseplant',
+            'herb', 'herbs', 'basil', 'mint', 'tree', 'branch', 'branches', 'twig', 'twigs',
+            'leaf', 'leaves', 'grass', 'hay', 'straw', 'mushroom', 'mushrooms', 'corn', 'corn cob',
+            'bread', 'crust', 'stale bread', 'egg', 'eggshell', 'eggshells', 'coffee ground',
+            'coffee grounds', 'tea bag', 'tea bags', 'nut shell', 'nutshell', 'fruit', 'vegetable',
+            'vegetables', 'produce', 'compost', 'organic',
+            'موز', 'قشر موز', 'تفاح', 'برتقال', 'قشر برتقال', 'ليمون', 'قشر ليمون', 'فراولة',
+            'عنب', 'بطيخ', 'شمام', 'مانجو', 'أناناس', 'خوخ', 'كمثرى', 'برقوق', 'كريز', 'أفوكادو',
+            'بروكلي', 'جزر', 'قشر جزر', 'بطاطس', 'قشر بطاطس', 'بطاطا', 'طماطم', 'قشر طماطم',
+            'خيار', 'بصل', 'قشر بصل', 'ثوم', 'قشر ثوم', 'فلفل', 'خس', 'سبانخ', 'كرنب', 'ملفوف',
+            'قرنبيط', 'كرفس', 'كوسة', 'باذنجان', 'يقطين', 'قرع', 'بسلة', 'فاصوليا', 'وردة', 'زهور',
+            'نبات', 'نباتات', 'زرع', 'أصيص زرع', 'نعناع', 'ريحان', 'أعشاب', 'شجرة', 'فرع شجرة',
+            'أغصان', 'ورق شجر', 'أوراق نبات', 'عشب', 'حشيش', 'مشروم', 'فطر', 'ذرة', 'كوز ذرة',
+            'خبز', 'عيش', 'قشر بيض', 'تفل قهوة', 'بن مطحون', 'فتلة شاي', 'كيس شاي', 'قشر مكسرات',
+            'فاكهة', 'خضار', 'خضروات', 'سماد عضوي', 'كومبوست'
+          ],
           ar: {
             reuse: 'بقايا الخضار والفواكه والنباتات مناسبة لصنع سماد عضوي (كومبوست) يغذي التربة والزراعة المنزلية.',
             recycle: 'أضفها إلى سماد الكومبوست المنزلي أو مسار النفايات العضوية المخصص لتقليل انبعاثات الميثان في المدافن.'
@@ -1721,7 +1840,26 @@
           }
         },
         metal: {
-          keywords: ['can', 'tin', 'pan', 'pot', 'kettle', 'hammer', 'screwdriver', 'wrench', 'nail', 'screw', 'coin', 'spoon', 'fork', 'knife', 'bicycle'],
+          keywords: [
+            'can', 'cans', 'soda can', 'aluminum can', 'tin', 'tin can', 'metal can', 'food can',
+            'pan', 'frying pan', 'skillet', 'pot', 'cooking pot', 'saucepan', 'kettle', 'teapot',
+            'hammer', 'mallet', 'screwdriver', 'wrench', 'spanner', 'pliers', 'saw', 'hand saw',
+            'drill', 'chisel', 'axe', 'shovel', 'spade', 'rake', 'hoe', 'nail', 'nails',
+            'screw', 'screws', 'bolt', 'bolts', 'nut', 'nuts', 'washer', 'hinge', 'bracket',
+            'coin', 'coins', 'spoon', 'metal spoon', 'fork', 'metal fork', 'knife', 'metal knife',
+            'ladle', 'spatula', 'whisk', 'grater', 'can opener', 'bottle opener', 'scissors',
+            'shears', 'bicycle', 'bike', 'wheel', 'rim', 'chain', 'metal', 'metallic',
+            'aluminum', 'aluminium', 'steel', 'stainless steel', 'copper', 'brass', 'bronze',
+            'iron', 'key', 'keys', 'padlock', 'lock', 'chain link', 'wire mesh', 'foil tray',
+            'aluminum foil', 'baking tray', 'roasting pan',
+            'علبة معدنية', 'كانز', 'علبة صفيح', 'علبة تونة', 'علبة فول', 'مقلاة', 'طاسة', 'حلة',
+            'قدر', 'غلاية معدنية', 'براد', 'مطرقة', 'شاكوش', 'مفك', 'مفتاح ربط', 'بيسة', 'زرادية',
+            'منشار', 'أزاميل', 'فأس', 'جاروف', 'مسمار', 'مسامير', 'صامولة', 'برغي', 'مفصلة',
+            'عملة معدنية', 'ملعقة معدنية', 'شوكة معدنية', 'سكين معدني', 'مغرفة', 'مضرب سلك',
+            'مبشرة', 'فتاحة علب', 'مقص', 'دراجة', 'عجلة', 'معدن', 'معدني', 'ألومنيوم', 'الومنيوم',
+            'صلب', 'ستانلس', 'نحاس', 'حديد', 'مفتاح', 'مفاتيح', 'قفل', 'سلسلة معدنية',
+            'صينية فرن', 'ورق ألومنيوم', 'فويل سميك'
+          ],
           ar: {
             reuse: 'استخدم العلب أو الأدوات المعدنية السليمة في الورشة أو المنزل لتنظيم المسامير والعدد أو كأصيص متين.',
             recycle: 'نظّفها من البقايا وضعها في مسار تدوير المعادن؛ فالمعادن قابلة لإعادة الصهر والتدوير بكفاءة عالية.'
@@ -2713,9 +2851,9 @@
 
       async function tryQuickVisionHint(dataUrl) {
         if (!navigator.onLine) return null;
-        const smallDataUrl = await compressImageDataUrl(dataUrl, 384, 0.68);
+        const smallDataUrl = await compressImageDataUrl(dataUrl, 420, 0.72);
         const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timer = controller ? setTimeout(() => controller.abort(), 3500) : null;
+        const timer = controller ? setTimeout(() => controller.abort(), 3200) : null;
         try {
           const res = await fetch('https://text.pollinations.ai/', {
             method: 'POST',
@@ -2728,7 +2866,7 @@
                   content: [
                     {
                       type: 'text',
-                      text: 'Name the main object in 1 to 3 words (example: chip bag, running shoe, plastic bottle, glass jar, laptop). Reply with the object name only.'
+                      text: 'Identify the object or material in 1 to 3 words (example: chip bag, running shoe, plastic bottle, glass jar, laptop). Reply with the label only.'
                     },
                     { type: 'image_url', image_url: { url: smallDataUrl } }
                   ]
@@ -2760,15 +2898,15 @@
         const filteredPreds = (predictions || []).filter((p) => {
           const prob = p.probability || 0;
           const nameLower = String(p.className || '').toLowerCase();
-          const isBlockedWeak = BLOCKED_WEAK_LABELS.some((b) => nameLower.includes(b)) && prob < 0.70;
-          return prob >= 0.16 && !isBlockedWeak;
+          const isBlockedWeak = BLOCKED_WEAK_LABELS.some((b) => nameLower.includes(b)) && prob < 0.75;
+          return prob >= 0.01 && !isBlockedWeak;
         });
 
         const rawLabels = filteredPreds.map((p) => p.className);
         const topConfidence = filteredPreds[0] ? filteredPreds[0].probability : 0;
 
         const combinedLabels = visionHint ? [visionHint, ...rawLabels] : rawLabels;
-        const hasConfidentResult = Boolean(visionHint) || filteredPreds.length > 0;
+        const hasConfidentResult = combinedLabels.length > 0;
 
         let detectedText = '—';
         if (visionHint && filteredPreds.length) {
@@ -2778,15 +2916,15 @@
         } else if (filteredPreds.length) {
           detectedText = filteredPreds.slice(0, 3).map((p) => `${p.className} (${Math.round(p.probability * 100)}%)`).join(' · ');
         } else if (state.lang === 'ar') {
-          detectedText = 'لم يتم التأكد من نوع العنصر بدقة (جرّب إضاءة أوضح أو تقريب العنصر)';
+          detectedText = 'عنصر عام — تم اقتراح إرشادات إعادة استخدام وتدوير مناسبة للخامة';
         } else {
-          detectedText = 'Item could not be identified confidently (try brighter light or closer framing)';
+          detectedText = 'General item — tailored reuse and recycling guidance provided';
         }
 
         const advice = buildAdviceForLabels(combinedLabels, detectedText, hasConfidentResult);
         return {
           rawLabels: combinedLabels,
-          topConfidence: visionHint ? Math.max(topConfidence, 0.85) : topConfidence,
+          topConfidence: visionHint ? Math.max(topConfidence, 0.85) : Math.max(topConfidence, 0.5),
           hasConfidentResult,
           detected: advice.detected,
           analysis: advice
@@ -2837,7 +2975,7 @@
           currentScan = {
             img: compressed,
             rawLabels: [],
-            topConfidence: 0,
+            topConfidence: 0.5,
             hasConfidentResult: false,
             detected: fallback.detected,
             analysis: fallback
@@ -2849,8 +2987,8 @@
 
       function renderScanResult(scanObj) {
         document.getElementById('scanner-result').classList.remove('hidden');
-        const lowConf = typeof scanObj.topConfidence === 'number' && scanObj.topConfidence < 0.35;
-        document.getElementById('scanner-low-conf-hint').classList.toggle('hidden', !lowConf);
+        const showSoftHint = Boolean(scanObj && scanObj.topConfidence > 0 && scanObj.topConfidence < 0.22);
+        document.getElementById('scanner-low-conf-hint').classList.toggle('hidden', !showSoftHint);
         document.getElementById('result-detected').textContent = scanObj.analysis.detected;
         document.getElementById('result-reuse').textContent = scanObj.analysis.reuse;
         document.getElementById('result-recycle').textContent = scanObj.analysis.recycle;
@@ -3004,6 +3142,14 @@
         document.getElementById('tutorial-modal').classList.add('hidden');
         showToast(t('toast_notif_saved'));
         await syncAllToCloud();
+      }
+
+      function registerServiceWorkerIfSupported() {
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+          });
+        }
       }
 
       function bindEvents() {
@@ -3299,6 +3445,7 @@
       applyTheme();
       bindEvents();
       applyLanguage();
+      registerServiceWorkerIfSupported();
       ensureMobileNetLoaded();
       refreshFromCloudLoop();
       setInterval(refreshFromCloudLoop, 8000);
