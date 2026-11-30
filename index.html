@@ -881,7 +881,7 @@
 
             <div id="scanner-result" class="hidden">
               <div id="scanner-low-conf-hint" class="error-hint hidden" style="margin-bottom:10px;" data-i18n="low_confidence_hint">
-                Image clarity is low. Try closer framing in good lighting for higher accuracy.
+                Analyzed using closest visual match; brighter lighting or closer framing gives a sharper label.
               </div>
 
               <div class="analysis-block">
@@ -1143,7 +1143,7 @@
           capture_btn: 'التقاط الصورة',
           stop_camera_btn: 'إغلاق الكاميرا',
           analyzing_text: 'جاري تحليل الصورة...',
-          low_confidence_hint: 'تم تحليل الصورة فوراً بناءً على أقرب مطابقة بصرية؛ تقريب العنصر في إضاءة جيدة يعطي تحديداً أدق.',
+          low_confidence_hint: 'تم التحليل بناءً على أقرب تطابق بصري؛ تقريب العنصر في إضاءة جيدة يعطي تحديداً أدق.',
           detected_heading: 'ما الذي يظهر في الصورة؟',
           reuse_heading: 'كيف نعيد استخدامه؟',
           recycle_heading: 'كيف نعيد تدويره؟',
@@ -2851,9 +2851,9 @@
 
       async function tryQuickVisionHint(dataUrl) {
         if (!navigator.onLine) return null;
-        const smallDataUrl = await compressImageDataUrl(dataUrl, 420, 0.72);
+        const smallDataUrl = await compressImageDataUrl(dataUrl, 360, 0.72);
         const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timer = controller ? setTimeout(() => controller.abort(), 3200) : null;
+        const timer = controller ? setTimeout(() => controller.abort(), 7500) : null;
         try {
           const res = await fetch('https://text.pollinations.ai/', {
             method: 'POST',
@@ -2866,14 +2866,14 @@
                   content: [
                     {
                       type: 'text',
-                      text: 'Identify the object or material in 1 to 3 words (example: chip bag, running shoe, plastic bottle, glass jar, laptop). Reply with the label only.'
+                      text: 'Identify the main item in this photo in 2 to 4 English words (e.g., potato chip bag, running shoe, plastic water bottle, glass jar, cardboard box, smartphone). Output ONLY the item name.'
                     },
                     { type: 'image_url', image_url: { url: smallDataUrl } }
                   ]
                 }
               ],
               model: 'openai',
-              max_tokens: 20
+              private: true
             })
           });
           if (!res.ok) return null;
@@ -2895,36 +2895,40 @@
         });
 
         const [visionHint, predictions] = await Promise.all([hintPromise, modelPromise]);
-        const filteredPreds = (predictions || []).filter((p) => {
+        const strongPreds = (predictions || []).filter((p) => {
           const prob = p.probability || 0;
           const nameLower = String(p.className || '').toLowerCase();
-          const isBlockedWeak = BLOCKED_WEAK_LABELS.some((b) => nameLower.includes(b)) && prob < 0.75;
-          return prob >= 0.01 && !isBlockedWeak;
+          const isBlockedWeak = BLOCKED_WEAK_LABELS.some((b) => nameLower.includes(b));
+          return prob >= 0.28 && !isBlockedWeak;
         });
 
-        const rawLabels = filteredPreds.map((p) => p.className);
-        const topConfidence = filteredPreds[0] ? filteredPreds[0].probability : 0;
+        const rawLabels = visionHint
+          ? [visionHint, ...strongPreds.map((p) => p.className)]
+          : strongPreds.map((p) => p.className);
 
-        const combinedLabels = visionHint ? [visionHint, ...rawLabels] : rawLabels;
-        const hasConfidentResult = combinedLabels.length > 0;
+        const topConfidence = visionHint
+          ? 0.92
+          : (strongPreds[0] ? strongPreds[0].probability : 0);
+
+        const hasConfidentResult = rawLabels.length > 0;
 
         let detectedText = '—';
-        if (visionHint && filteredPreds.length) {
-          detectedText = `${visionHint} · ${filteredPreds[0].className} (${Math.round(filteredPreds[0].probability * 100)}%)`;
+        if (visionHint && strongPreds.length) {
+          detectedText = `${visionHint} · ${strongPreds[0].className} (${Math.round(strongPreds[0].probability * 100)}%)`;
         } else if (visionHint) {
           detectedText = visionHint;
-        } else if (filteredPreds.length) {
-          detectedText = filteredPreds.slice(0, 3).map((p) => `${p.className} (${Math.round(p.probability * 100)}%)`).join(' · ');
+        } else if (strongPreds.length) {
+          detectedText = strongPreds.slice(0, 2).map((p) => `${p.className} (${Math.round(p.probability * 100)}%)`).join(' · ');
         } else if (state.lang === 'ar') {
-          detectedText = 'عنصر عام — تم اقتراح إرشادات إعادة استخدام وتدوير مناسبة للخامة';
+          detectedText = 'لم يتم التعرف بدقة (تأكد من الاتصال بالإنترنت أو قرّب العنصر في إضاءة واضحة)';
         } else {
-          detectedText = 'General item — tailored reuse and recycling guidance provided';
+          detectedText = 'Item not clearly identified (check internet connection or try closer framing)';
         }
 
-        const advice = buildAdviceForLabels(combinedLabels, detectedText, hasConfidentResult);
+        const advice = buildAdviceForLabels(rawLabels, detectedText, hasConfidentResult);
         return {
-          rawLabels: combinedLabels,
-          topConfidence: visionHint ? Math.max(topConfidence, 0.85) : Math.max(topConfidence, 0.5),
+          rawLabels,
+          topConfidence,
           hasConfidentResult,
           detected: advice.detected,
           analysis: advice
@@ -2975,7 +2979,7 @@
           currentScan = {
             img: compressed,
             rawLabels: [],
-            topConfidence: 0.5,
+            topConfidence: 0.2,
             hasConfidentResult: false,
             detected: fallback.detected,
             analysis: fallback
@@ -2987,7 +2991,7 @@
 
       function renderScanResult(scanObj) {
         document.getElementById('scanner-result').classList.remove('hidden');
-        const showSoftHint = Boolean(scanObj && scanObj.topConfidence > 0 && scanObj.topConfidence < 0.22);
+        const showSoftHint = Boolean(scanObj && scanObj.topConfidence > 0 && scanObj.topConfidence < 0.35);
         document.getElementById('scanner-low-conf-hint').classList.toggle('hidden', !showSoftHint);
         document.getElementById('result-detected').textContent = scanObj.analysis.detected;
         document.getElementById('result-reuse').textContent = scanObj.analysis.reuse;
