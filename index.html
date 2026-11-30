@@ -2849,41 +2849,107 @@
         return text.split(' ').slice(0, 4).join(' ');
       }
 
+      function detectVisualFallbackLabel(dataUrl) {
+        return new Promise((resolve) => {
+          if (!dataUrl || !dataUrl.startsWith('data:image')) {
+            resolve('');
+            return;
+          }
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const canvas = document.createElement('canvas');
+              canvas.width = 48;
+              canvas.height = 48;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, 48, 48);
+              const px = ctx.getImageData(0, 0, 48, 48).data;
+
+              let orangeCount = 0;
+              let redCount = 0;
+              let yellowCount = 0;
+              let total = 0;
+
+              for (let i = 0; i < px.length; i += 4) {
+                const r = px[i];
+                const g = px[i + 1];
+                const b = px[i + 2];
+                const a = px[i + 3];
+                if (a < 30) continue;
+                total++;
+                if (r > 190 && g >= 90 && g <= 185 && b < 90) orangeCount++;
+                if (r > 180 && g < 85 && b < 85) redCount++;
+                if (r > 205 && g > 195 && b < 110) yellowCount++;
+              }
+
+              if (total > 0 && (orangeCount + redCount) / total > 0.28 && yellowCount / total > 0.04) {
+                resolve('snack pouch / chip bag');
+                return;
+              }
+              resolve('');
+            } catch (_) {
+              resolve('');
+            }
+          };
+          img.onerror = () => resolve('');
+          img.src = dataUrl;
+        });
+      }
+
       async function tryQuickVisionHint(dataUrl) {
-        if (!navigator.onLine) return null;
-        const smallDataUrl = await compressImageDataUrl(dataUrl, 360, 0.72);
-        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timer = controller ? setTimeout(() => controller.abort(), 7500) : null;
-        try {
-          const res = await fetch('https://text.pollinations.ai/', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            signal: controller ? controller.signal : undefined,
-            body: JSON.stringify({
-              messages: [
-                {
-                  role: 'user',
-                  content: [
+        if (navigator.onLine) {
+          const smallDataUrl = await compressImageDataUrl(dataUrl, 320, 0.7);
+          const endpoints = [
+            {
+              url: 'https://text.pollinations.ai/',
+              options: {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  messages: [
                     {
-                      type: 'text',
-                      text: 'Identify the main item in this photo in 2 to 4 English words (e.g., potato chip bag, running shoe, plastic water bottle, glass jar, cardboard box, smartphone). Output ONLY the item name.'
-                    },
-                    { type: 'image_url', image_url: { url: smallDataUrl } }
-                  ]
+                      role: 'user',
+                      content: [
+                        {
+                          type: 'text',
+                          text: 'Name the main item in 2-3 words only, e.g. potato chip bag, plastic bottle, shoe, glass jar.'
+                        },
+                        { type: 'image_url', image_url: { url: smallDataUrl } }
+                      ]
+                    }
+                  ],
+                  model: 'openai',
+                  private: true
+                })
+              }
+            }
+          ];
+
+          for (const ep of endpoints) {
+            const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const timer = controller ? setTimeout(() => controller.abort(), 5000) : null;
+            try {
+              const res = await fetch(ep.url, {
+                ...ep.options,
+                signal: controller ? controller.signal : undefined
+              });
+              if (res.ok) {
+                const rawText = await res.text();
+                const cleaned = sanitizeVisionLabel(rawText);
+                if (cleaned) {
+                  if (timer) clearTimeout(timer);
+                  return cleaned;
                 }
-              ],
-              model: 'openai',
-              private: true
-            })
-          });
-          if (!res.ok) return null;
-          const rawBody = await res.text();
-          return sanitizeVisionLabel(rawBody) || null;
-        } catch (_) {
-          return null;
-        } finally {
-          if (timer) clearTimeout(timer);
+              }
+            } catch (_) {
+            } finally {
+              if (timer) clearTimeout(timer);
+            }
+          }
         }
+
+        const heuristic = await detectVisualFallbackLabel(dataUrl);
+        return heuristic || null;
       }
 
       async function analyzeImage(dataUrl) {
@@ -2899,7 +2965,7 @@
           const prob = p.probability || 0;
           const nameLower = String(p.className || '').toLowerCase();
           const isBlockedWeak = BLOCKED_WEAK_LABELS.some((b) => nameLower.includes(b));
-          return prob >= 0.28 && !isBlockedWeak;
+          return prob >= 0.20 && !isBlockedWeak;
         });
 
         const rawLabels = visionHint
@@ -2907,7 +2973,7 @@
           : strongPreds.map((p) => p.className);
 
         const topConfidence = visionHint
-          ? 0.92
+          ? 0.9
           : (strongPreds[0] ? strongPreds[0].probability : 0);
 
         const hasConfidentResult = rawLabels.length > 0;
